@@ -156,7 +156,7 @@ export default function Home() {
         <HeroSlideshow photos={images.homeHero} />
         <div className="absolute inset-0 bg-linear-to-r from-black/75 via-black/55 to-black/40" />
 
-        <div className="container-x relative pt-14 pb-14 md:pt-20">
+        <div className="container-x relative pt-8 pb-10 md:pt-20 md:pb-14">
           <div className="flex items-start justify-between gap-10">
           <div className="max-w-2xl">
               <motion.span
@@ -170,7 +170,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.7 }}
-                className="mt-10 text-3xl leading-tight font-extrabold text-white md:text-4xl"
+                className="mt-6 text-3xl leading-tight font-extrabold text-white md:mt-10 md:text-4xl"
               >
                 Relief today.
                 <br />
@@ -180,7 +180,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.7 }}
-                className="mt-5 max-w-lg leading-relaxed text-white/90"
+                className="mt-4 max-w-lg leading-relaxed text-white/90 md:mt-5"
               >
                 Najdah answers the call of vulnerable communities —with emergency response when
                 crisis strikes, and education, health, water and livelihoods that last long after
@@ -189,18 +189,18 @@ export default function Home() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.7 }}
-                className="mt-8 flex flex-wrap gap-5"
+                className="mt-6 flex flex-wrap gap-3 md:mt-8 md:gap-5"
               >
                 <Link
                   href={DONATE_URL}
-                  className="group flex items-center gap-2 rounded-full bg-amber-deep px-8 py-3 font-medium text-white transition-transform hover:scale-105"
+                  className="group flex items-center gap-2 rounded-full bg-amber-deep px-6 py-2.5 font-medium md:px-8 md:py-3 text-white transition-transform hover:scale-105"
                 >
                   Donate now
                   <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href="/our-work"
-                  className="rounded-full border-2 border-white px-6 py-2.5 font-medium text-white transition-colors hover:bg-white hover:text-ink"
+                  className="rounded-full border-2 border-white px-5 py-2 font-medium md:px-6 md:py-2.5 text-white transition-colors hover:bg-white hover:text-ink"
                 >
                   Explore our work
                 </Link>
@@ -212,12 +212,12 @@ export default function Home() {
           </div>
 
           {/* On phones and tablets the donation box sits under the text */}
-          <div className="mt-10 lg:hidden">
+          <div className="mt-8 lg:hidden">
             <DonationCard id="narrow" />
           </div>
 
           {visible(homeStats) && (
-            <div className="mt-16 grid grid-cols-2 gap-8 md:grid-cols-4 lg:max-w-[70%]">
+            <div className="mt-10 grid grid-cols-2 gap-6 md:mt-16 md:grid-cols-4 md:gap-8 lg:max-w-[70%]">
               {homeStats.items.map((s, i) => (
                 <Reveal key={s.label} delay={0.4 + i * 0.1} className="text-center">
                   <CountUp value={s.value} className="text-2xl font-bold text-amber md:text-4xl" />
@@ -230,19 +230,19 @@ export default function Home() {
       </section>
 
       {/* Four ways we answer the call */}
-      <section className="container-x py-16">
+      <section className="container-x py-10 md:py-16">
         <Reveal>
           <p className="text-lg font-medium text-magenta">Our work</p>
-          <h2 className="mb-10 text-2xl font-medium md:text-3xl">Four ways we answer the call</h2>
+          <h2 className="mb-6 text-2xl font-medium md:mb-10 md:text-3xl">Four ways we answer the call</h2>
         </Reveal>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {workAreas.map((w, i) => (
             <Reveal key={w.title} delay={i * 0.1}>
               <Link
                 data-tilt
                 href={w.to}
-                className="group relative flex h-72 flex-col overflow-hidden rounded-sm p-6 pt-12 text-white shadow-lg sm:h-[440px] sm:pt-20"
+                className="group relative flex h-56 flex-col overflow-hidden rounded-sm p-5 pt-8 text-white shadow-lg sm:h-[440px] sm:p-6 sm:pt-20"
               >
                 <img
                   src={w.image}
@@ -254,12 +254,12 @@ export default function Home() {
                 <span className="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-white/25 transition-transform duration-500 group-hover:scale-150" />
                 <div className="relative flex flex-1 flex-col">
                   <h3 className="text-2xl leading-tight font-bold">{w.title}</h3>
-                  <ul className="mt-8 space-y-0.5 text-lg text-white/95">
+                  <ul className="mt-4 space-y-0.5 text-white/95 sm:mt-8 sm:text-lg">
                     {w.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                  <span className="mt-auto flex items-center gap-3 pl-2 text-lg">
+                  <span className="mt-auto flex items-center gap-3 pl-2 sm:text-lg">
                     <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white bg-white/10 transition-colors group-hover:bg-white group-hover:text-ink">
                       <Plus size={18} />
                     </span>
@@ -274,7 +274,7 @@ export default function Home() {
 
       {/* Appeal + stories (each part appears once confirmed in data/claims.js) */}
       {(visible(appeal) || visible(storiesClaim)) && (
-        <section className="container-x pt-12 pb-24">
+        <section className="container-x pt-2 pb-14 md:pt-12 md:pb-24">
           <div className="grid gap-6 md:grid-cols-3">
             {visible(appeal) && (
               <Reveal className="h-full">

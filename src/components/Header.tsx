@@ -44,7 +44,7 @@ function RowLink({ href, label }: { href: string; label: string }) {
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className={`relative block py-2.5 text-sm font-medium ${active ? 'text-magenta' : 'text-ink'}`}
+      className={`relative block py-2 text-sm font-medium ${active ? 'text-magenta' : 'text-ink'}`}
     >
       {label}
       {active && <span className="absolute inset-x-0 bottom-0.5 h-[3px] rounded-full bg-orange" />}
@@ -66,8 +66,9 @@ export default function Header() {
     <header
       className={`sticky top-0 z-50 bg-white transition-shadow ${scrolled ? 'shadow-md' : 'border-b border-gray-200'}`}
     >
-      {/* Top bar: email and social media */}
-      <div className="on-dark bg-magenta-dark text-sm text-white">
+      {/* Top bar: email and social media. Hidden on phones to keep the sticky header short;
+          both are in the footer too. */}
+      <div className="on-dark hidden bg-magenta-dark text-sm text-white md:block">
         <div className="container-x flex h-10 items-center justify-between gap-4">
           <a href={`mailto:${org.email}`} className="flex items-center gap-2 text-white/90 hover:text-amber">
             <Mail size={15} aria-hidden="true" />
@@ -77,10 +78,10 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="container-x flex h-20 items-center justify-between gap-6">
+      <div className="container-x flex h-16 items-center justify-between gap-6 md:h-20">
         <Link href="/" aria-label="Najdah home" className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element -- same plain <img> as the Vite site, so it looks identical */}
-          <img src="/logo.png" alt="Najdah" className="h-11 w-auto" />
+          <img src="/logo.png" alt="Najdah" className="h-9 w-auto md:h-11" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 whitespace-nowrap xl:flex">
@@ -106,10 +107,10 @@ export default function Header() {
 
         {/* Phones and tablets: the same two buttons as on a laptop, a little smaller */}
         <div className="flex items-center gap-2 xl:hidden">
-          <Link href={VOLUNTEER_URL} className="rounded-full border-2 border-orange px-3.5 py-1.5 text-sm font-medium text-ink">
+          <Link href={VOLUNTEER_URL} className="rounded-full border-2 border-orange px-3 py-1 text-sm font-medium text-ink">
             Volunteer
           </Link>
-          <Link href={DONATE_URL} className="rounded-full bg-orange-deep px-4 py-2 text-sm font-medium text-white">
+          <Link href={DONATE_URL} className="rounded-full bg-orange-deep px-4 py-1.5 text-sm font-medium text-white">
             Donate
           </Link>
         </div>
