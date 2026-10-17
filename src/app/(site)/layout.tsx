@@ -1,8 +1,7 @@
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
-import { FORMS_ON, IS_PREVIEW } from '@/lib/env'
 
-// Every public page: skip link, preview notice, header, page, footer
+// Every public page: skip link, header, page, footer
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
@@ -12,13 +11,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       >
         Skip to main content
       </a>
-      {IS_PREVIEW && (
-        <p className="bg-amber px-4 py-2 text-center text-sm font-medium text-ink">
-          {FORMS_ON
-            ? 'Preview of the new Najdah website. Payments are in test mode, so no real money is taken.'
-            : 'Preview of the new Najdah website. It is not live yet, and forms are switched off.'}
-        </p>
-      )}
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {children}
