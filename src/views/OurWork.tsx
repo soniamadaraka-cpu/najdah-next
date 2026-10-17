@@ -24,7 +24,7 @@ function ThemeCard({ theme, className = '', style }: { theme: Theme; className?:
     <Link
       href={themePath(theme.slug)}
       style={style}
-      className={`group flex flex-col items-center justify-end rounded-b-full bg-amber-deep px-[0.6vw] pb-[2.6vw] text-center text-white shadow-md transition-colors hover:bg-orange-deep ${className}`}
+      className={`group flex flex-col items-center justify-end bg-amber-deep px-[0.6vw] pb-[2.6vw] text-center text-white shadow-md transition-colors hover:bg-orange-deep ${className}`}
     >
       <h3 className="text-[clamp(14px,1.45vw,26px)] leading-tight font-bold">{theme.title}</h3>
       <p className="mt-[1.4vw] text-[clamp(12px,0.95vw,17px)] leading-relaxed text-white/90">
@@ -128,7 +128,7 @@ function ThemesArch() {
                   transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0"
                 >
-                  <ThemeCard theme={theme} className="h-full cursor-pointer" />
+                  <ThemeCard theme={theme} className="h-full cursor-pointer rounded-b-full" />
                 </motion.div>
               </AnimatePresence>
             </motion.div>
@@ -172,7 +172,7 @@ function ThemesArch() {
 
       {/* Mobile: dome on top, pillars in a grid */}
       <section className="md:hidden">
-        <div className="relative overflow-hidden rounded-b-[50%] border-b-[5px] border-amber pt-14 pb-20">
+        <div className="relative overflow-hidden rounded-b-[50%] border-b-[5px] border-amber pt-10 pb-14">
           <img src={images.workHero} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative px-6 text-center text-white">
@@ -187,10 +187,11 @@ function ThemesArch() {
             </p>
           </div>
         </div>
+        {/* Phones: a gentle curve at the bottom instead of the full arch, so the text has room */}
         <div className="grid grid-cols-2 gap-3 px-4 pt-6">
           {themes.map((t) => (
-            <Reveal key={t.title}>
-              <ThemeCard theme={t} className="min-h-44 rounded-t-2xl px-3 pt-6 pb-8" />
+            <Reveal key={t.title} className="h-full">
+              <ThemeCard theme={t} className="h-full min-h-40 rounded-t-2xl rounded-b-[2.5rem] px-3 pt-5 pb-6" />
             </Reveal>
           ))}
         </div>
@@ -216,10 +217,10 @@ export default function OurWork() {
       <FundTheWork />
 
       {/* From Nairobi into the ASAL regions */}
-      <section className="container-x py-16 md:py-20 lg:px-24">
+      <section className="container-x py-10 md:py-20 lg:px-24">
         <Reveal>
           <h2 className="text-2xl font-medium md:text-3xl">From Nairobi into the ASAL regions</h2>
-          <p className="mt-6 max-w-3xl text-gray-800">
+          <p className="mt-4 max-w-3xl text-gray-800 md:mt-6">
             Headquartered in Nairobi, NORD's operational reach extends across more than 20 counties
             in Kenya, with a strategic and sustained focus on the country's hardest-to-reach and
             most climate-vulnerable ASAL regions. We maintain dedicated operational field offices
@@ -245,7 +246,7 @@ export default function OurWork() {
         </Reveal>
 
         {/* Field office timeline */}
-        <div className="relative mt-12 overflow-x-auto pb-2">
+        <div className="relative mt-8 overflow-x-auto pb-2 md:mt-12">
           <div className="relative flex min-w-[640px] justify-between">
             <div className="absolute top-5 right-0 left-0 border-t-2 border-dashed border-magenta" />
             {fieldOffices.map((o, i) => {
@@ -276,7 +277,7 @@ export default function OurWork() {
       </section>
 
       {/* Map */}
-      <section id="ground-operations" className="relative h-[480px] md:h-[640px]">
+      <section id="ground-operations" className="relative h-[380px] md:h-[640px]">
         <OfficeMap places={places} active={active} onSelect={setActive} className="h-full w-full" />
       </section>
 

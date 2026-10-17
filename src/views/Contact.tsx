@@ -83,7 +83,7 @@ export default function Contact() {
       <section className="relative overflow-hidden">
         <HeroSlideshow photos={images.contactHero} />
         <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/50 to-black/30" />
-        <div className="container-x relative py-16 md:py-24">
+        <div className="container-x relative py-10 md:py-24">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -95,7 +95,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="mt-8 text-3xl font-bold text-white md:text-4xl"
+            className="mt-4 text-3xl font-bold text-white md:mt-8 md:text-4xl"
           >
             We'd love to hear from you
           </motion.h1>
@@ -103,7 +103,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mt-6 max-w-sm leading-loose text-white"
+            className="mt-4 max-w-sm leading-relaxed text-white md:mt-6 md:leading-loose"
           >
             Questions about donating, partnering or volunteering or a community that needs Najdah?
             Reach out.
@@ -112,8 +112,8 @@ export default function Contact() {
       </section>
 
       {/* Form + info */}
-      <section className="container-x grid gap-10 py-16 lg:grid-cols-[1fr_0.95fr] lg:gap-14">
-        <Reveal className="scroll-mt-44 xl:scroll-mt-36 rounded border border-gray-300 p-6 shadow-md md:p-8">
+      <section className="container-x grid gap-8 py-10 md:gap-10 md:py-16 lg:grid-cols-[1fr_0.95fr] lg:gap-14">
+        <Reveal className="scroll-mt-44 xl:scroll-mt-36 rounded border border-gray-300 p-5 shadow-md md:p-8">
           <span id="message" className="block scroll-mt-44 xl:scroll-mt-36" />
           <AnimatePresence mode="wait">
             {sent ? (
@@ -205,7 +205,7 @@ export default function Contact() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.2} className="mt-7 h-72 overflow-hidden sm:w-2/3">
+          <Reveal delay={0.2} className="mt-6 h-56 overflow-hidden sm:mt-7 sm:h-72 sm:w-2/3">
             <OfficeMap
               places={[{ ...headquarters, role: 'Head office' }]}
               center={headquarters.coords}
@@ -218,8 +218,8 @@ export default function Contact() {
 
       {/* Stats band: shown once Najdah confirms the figures (data/claims.js) */}
       {visible(claims.contactStats) && (
-      <section className="bg-blush py-12">
-        <div className="container-x grid grid-cols-2 gap-8 md:flex md:justify-center md:gap-10">
+      <section className="bg-blush py-8 md:py-12">
+        <div className="container-x grid grid-cols-2 gap-6 md:flex md:justify-center md:gap-10">
           {claims.contactStats.items.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.1} className="text-center">
               <CountUp value={s.value} className="text-3xl font-bold text-amber-deep md:text-4xl" />

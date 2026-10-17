@@ -17,7 +17,7 @@ export function NewsList() {
   return (
     <div>
       <section className="bg-cream">
-        <div className="container-x py-14 md:py-20">
+        <div className="container-x py-8 md:py-20">
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="text-lg font-medium text-magenta">
             News &amp; blogs
           </motion.p>
@@ -40,8 +40,8 @@ export function NewsList() {
         </div>
       </section>
 
-      <section className="container-x py-14 md:py-20">
-        <div className="grid gap-8 md:grid-cols-2">
+      <section className="container-x py-8 md:py-20">
+        <div className="grid gap-5 md:grid-cols-2 md:gap-8">
           {posts.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.1} className="h-full">
               <Link
@@ -56,7 +56,7 @@ export function NewsList() {
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-5 md:p-6">
                   <p className="text-xs font-bold tracking-[0.18em] text-magenta uppercase">{p.category}</p>
                   <h2 className="mt-2 text-xl leading-snug font-semibold">{p.title}</h2>
                   <p className="mt-3 text-gray-700">{p.excerpt}</p>
@@ -82,7 +82,7 @@ export function NewsPost({ slug }: { slug: string }) {
       <section className="relative overflow-hidden">
         <img src={post.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-r from-black/75 via-black/55 to-black/35" />
-        <div className="container-x relative py-16 text-white md:py-24">
+        <div className="container-x relative py-10 text-white md:py-24">
           <Link href="/news" className="inline-flex items-center gap-2 text-sm underline underline-offset-4">
             <ArrowLeft size={16} aria-hidden="true" /> News &amp; blogs
           </Link>
@@ -97,7 +97,7 @@ export function NewsPost({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <div className="container-x py-12 md:py-16">
+      <div className="container-x py-8 md:py-16">
         <div className="max-w-3xl space-y-6 text-lg leading-relaxed text-gray-800">
           {post.body.map((para) => (
             <p key={para.slice(0, 40)}>
@@ -107,7 +107,7 @@ export function NewsPost({ slug }: { slug: string }) {
         </div>
 
         {post.cta && (
-          <Reveal className="mt-12 flex max-w-3xl flex-col gap-5 rounded-br-[60px] bg-magenta px-6 py-8 text-white sm:flex-row sm:items-center sm:justify-between sm:px-10">
+          <Reveal className="mt-8 flex max-w-3xl md:mt-12 flex-col gap-5 rounded-br-[60px] bg-magenta px-6 py-8 text-white sm:flex-row sm:items-center sm:justify-between sm:px-10">
             <p className="text-xl font-bold">{post.cta.title}</p>
             <Link
               href={`${DONATE_URL}?type=${encodeURIComponent(post.cta.type ?? 'General')}&amount=${post.cta.amount}`}
@@ -119,7 +119,7 @@ export function NewsPost({ slug }: { slug: string }) {
         )}
 
         {/* the other stories */}
-        <div className="mt-16 border-t border-gray-200 pt-10">
+        <div className="mt-10 border-t border-gray-200 pt-8 md:mt-16 md:pt-10">
           <h2 className="text-2xl font-medium">More stories</h2>
           <ul className="mt-5 space-y-3">
             {posts

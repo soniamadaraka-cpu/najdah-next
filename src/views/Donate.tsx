@@ -216,7 +216,7 @@ export default function Donate() {
     )
   } else {
     body = (
-      <form onSubmit={submit} className="space-y-5 p-6 md:p-8">
+      <form onSubmit={submit} className="space-y-4 p-5 md:space-y-5 md:p-8">
         {/* Donation type */}
         <div className="grid grid-cols-2 gap-1 rounded-xl bg-gray-100 p-1 sm:grid-cols-3">
           {TYPES.map((t) => (
@@ -360,15 +360,15 @@ export default function Donate() {
       <section className="relative overflow-hidden">
         <HeroSlideshow photos={images.homeHero} showDots={false} />
         <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/60 to-black/40" />
-        <div className="container-x relative grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1fr_minmax(0,520px)]">
+        <div className="container-x relative grid items-center gap-6 py-8 md:gap-10 md:py-20 lg:grid-cols-[1fr_minmax(0,520px)]">
           <Reveal>
-            <p className="text-xl text-amber uppercase">Donate</p>
-            <h1 className="mt-6 text-3xl leading-tight font-bold text-white md:text-4xl">
+            <p className="text-amber uppercase md:text-xl">Donate</p>
+            <h1 className="mt-3 text-3xl leading-tight font-bold text-white md:mt-6 md:text-4xl">
               Your gift reaches families
               <br />
               when it matters most
             </h1>
-            <p className="mt-6 max-w-md leading-relaxed text-white/90">
+            <p className="mt-4 max-w-md leading-relaxed text-white/90 md:mt-6">
               Give your Sadaqah, Zakat or Qurbani through Najdah — for emergency relief, clean water,
               education and livelihoods across Kenya and the Horn of Africa.
             </p>

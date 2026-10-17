@@ -23,8 +23,8 @@ export default function Newsletter() {
   }
 
   return (
-    <section className="container-x py-16 md:py-20">
-      <Reveal className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
+    <section className="container-x py-10 md:py-20">
+      <Reveal className="grid items-center gap-6 md:gap-8 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <h2 className="text-2xl font-extrabold text-amber-bold md:text-3xl">Stay close to the work</h2>
           <p className="mt-2 max-w-md text-lg text-ink">
@@ -45,14 +45,14 @@ export default function Newsletter() {
                 autoComplete="email"
                 placeholder="Your email address"
                 aria-label="Your email address"
-                className="w-full flex-1 rounded-full border-2 border-ink px-8 py-3 text-lg placeholder:text-gray-500 focus:border-magenta focus:outline-none"
+                className="w-full flex-1 rounded-full border-2 border-ink px-6 py-2.5 md:px-8 md:py-3 md:text-lg placeholder:text-gray-500 focus:border-magenta focus:outline-none"
               />
               {/* honeypot: hidden from people, bots fill it in */}
               <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <button
                 type="submit"
                 disabled={state === 'sending'}
-                className="shrink-0 rounded-full bg-orange-deep px-12 py-3.5 text-lg font-medium text-white transition-colors hover:bg-orange-deeper disabled:opacity-60"
+                className="shrink-0 rounded-full bg-orange-deep px-12 py-3 md:py-3.5 md:text-lg font-medium text-white transition-colors hover:bg-orange-deeper disabled:opacity-60"
               >
                 {state === 'sending' ? 'Subscribing…' : 'Subscribe'}
               </button>

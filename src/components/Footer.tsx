@@ -57,7 +57,7 @@ export default function Footer() {
 
       {/* Deep plum from the brand palette, so the footer stands apart from the page */}
       <div className="on-dark bg-magenta-dark text-white">
-        <div className="container-x grid grid-cols-2 gap-10 pt-14 pb-14 md:grid-cols-4 md:pl-16">
+        <div className="container-x grid grid-cols-2 gap-x-6 gap-y-8 pt-10 pb-10 md:grid-cols-4 md:gap-10 md:pt-14 md:pb-14 md:pl-16">
           {columns.map((col) => (
             <div key={col.title}>
               <h3 className="mb-4 text-xl font-bold">{col.title}</h3>
@@ -100,7 +100,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/20">
-          <div className="container-x flex flex-col gap-5 py-7 lg:flex-row lg:items-center lg:justify-between">
+          <div className="container-x flex flex-col gap-4 py-6 md:gap-5 md:py-7 lg:flex-row lg:items-center lg:justify-between">
             <p className="max-w-xs leading-relaxed text-white/85">
               © <CurrentYear /> {org.name} [{org.shortName}]. All rights reserved
               {org.registration && <span className="mt-1 block text-sm">{org.registration}</span>}

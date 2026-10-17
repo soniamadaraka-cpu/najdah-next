@@ -26,7 +26,7 @@ export default function Theme({ slug }: { slug: string }) {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/50" />
-        <div className="relative mx-auto max-w-3xl px-6 pt-16 pb-24 text-center text-white md:pt-24 md:pb-36">
+        <div className="relative mx-auto max-w-3xl px-6 pt-10 pb-16 text-center text-white md:pt-24 md:pb-36">
           <motion.nav aria-label="Breadcrumb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="on-dark text-sm">
             <Link href="/our-work" className="underline underline-offset-4">
               Our work
@@ -55,7 +55,7 @@ export default function Theme({ slug }: { slug: string }) {
       </section>
 
       {/* Introduction (wording from Najdah's content document) */}
-      <section className="container-x py-16 md:py-20">
+      <section className="container-x py-10 md:py-20">
         <Reveal className="max-w-3xl space-y-5">
           <h2 className="text-lg font-medium text-magenta">About this programme</h2>
           {theme.intro.map((para) => (
@@ -67,19 +67,19 @@ export default function Theme({ slug }: { slug: string }) {
 
         {theme.approaches.length > 0 && (
           <>
-            <Reveal className="mt-14 max-w-3xl">
+            <Reveal className="mt-10 max-w-3xl md:mt-14">
               <h2 className="text-2xl font-medium md:text-3xl">Our approaches</h2>
               {theme.lead && <p className="mt-3 leading-relaxed text-gray-700">{theme.lead}</p>}
             </Reveal>
             {/* cards wrap and centre, so an odd number never leaves a lonely gap */}
-            <div className="mt-8 flex flex-wrap justify-center gap-6">
+            <div className="mt-6 flex flex-wrap justify-center gap-4 md:mt-8 md:gap-6">
               {theme.approaches.map((a, i) => (
                 <Reveal
                   key={a.title}
                   delay={(i % 3) * 0.08}
                   className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
                 >
-                  <div className="h-full rounded-b-[48px] border-t-[6px] border-amber bg-cream/60 px-6 pt-6 pb-10 transition-all duration-300 hover:-translate-y-1.5 hover:border-orange hover:shadow-lg">
+                  <div className="h-full rounded-b-[48px] border-t-[6px] border-amber bg-cream/60 px-5 pt-5 pb-8 transition-all md:px-6 md:pt-6 md:pb-10 duration-300 hover:-translate-y-1.5 hover:border-orange hover:shadow-lg">
                     <h3 className="text-xl font-bold">{a.title}</h3>
                     <p className="mt-2 leading-relaxed text-gray-700">{a.text}</p>
                   </div>
@@ -90,7 +90,7 @@ export default function Theme({ slug }: { slug: string }) {
         )}
 
         {theme.closingTitle && (
-          <Reveal className="mt-16 rounded-br-[60px] bg-magenta px-6 py-10 text-white sm:px-10 md:px-14">
+          <Reveal className="mt-10 rounded-br-[60px] bg-magenta px-6 py-8 md:mt-16 md:py-10 text-white sm:px-10 md:px-14">
             <h2 className="text-2xl font-bold md:text-3xl">{theme.closingTitle}</h2>
             <div className="mt-4 max-w-3xl space-y-4">
               {theme.closing.map((para) => (
@@ -106,9 +106,9 @@ export default function Theme({ slug }: { slug: string }) {
       <FundTheWork />
 
       {/* Other themes */}
-      <section className="container-x py-16">
+      <section className="container-x py-10 md:py-16">
         <Reveal>
-          <h2 className="mb-8 text-2xl font-medium md:text-3xl">Explore other themes</h2>
+          <h2 className="mb-6 text-2xl font-medium md:mb-8 md:text-3xl">Explore other themes</h2>
         </Reveal>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {others.map((t, i) => (

@@ -16,7 +16,7 @@ export default function FundTheWork() {
         </div>
         <Link
           href={DONATE_URL}
-          className="self-start rounded-full bg-orange-deep px-14 py-3.5 text-xl font-medium transition-transform hover:scale-105 hover:bg-orange-deeper md:self-center"
+          className="self-start rounded-full bg-orange-deep px-10 py-3 text-lg font-medium md:px-14 md:py-3.5 md:text-xl transition-transform hover:scale-105 hover:bg-orange-deeper md:self-center"
         >
           Donate
         </Link>

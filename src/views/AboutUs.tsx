@@ -40,26 +40,27 @@ export default function AboutUs() {
       <section className="relative overflow-hidden">
         <HeroSlideshow photos={images.aboutHero} />
         <div className="absolute inset-0 bg-black/55" />
-        <div className="container-x relative grid gap-12 py-14 md:py-20 lg:grid-cols-[1.2fr_1fr]">
+        <div className="container-x relative grid gap-8 py-10 md:py-20 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
           <Reveal>
             <h1 className="max-w-xl text-2xl leading-snug font-bold text-amber md:text-4xl">
               Najdah Organization for Relief and Development (NORD)
             </h1>
-            <p className="mt-10 max-w-lg leading-relaxed text-white">
+            <p className="mt-5 max-w-lg leading-relaxed text-white md:mt-10">
               We work hand in hand with people facing recurring drought, flooding, clan conflict,
               and historical marginalization — building not just emergency response, but dignity,
               resilience, and a real pathway forward.
             </p>
           </Reveal>
-          <div className="lg:pl-10">
+          {/* Phones and tablets: a 2 × 2 grid, number above its label. Laptops: one row per fact. */}
+          <div className="grid grid-cols-2 gap-x-6 lg:block lg:pl-10">
             {facts.map((f, i) => (
               <Reveal
                 key={f.label}
                 delay={i * 0.12}
-                className="flex items-center justify-between gap-6 border-b border-white/60 py-5"
+                className="flex flex-col gap-1 border-b border-white/60 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:py-5"
               >
                 <CountUp value={f.value} className="text-2xl font-medium text-amber md:text-3xl" />
-                <span className="max-w-[13rem] text-right text-[15px] leading-snug font-semibold text-white">{f.label}</span>
+                <span className="text-sm leading-snug font-semibold text-white lg:max-w-52 lg:text-right lg:text-[15px]">{f.label}</span>
               </Reveal>
             ))}
           </div>
@@ -69,7 +70,7 @@ export default function AboutUs() {
       {/* Story */}
       <section className="relative overflow-hidden bg-cream">
         <LogoShapes className="absolute -top-6 -right-16 w-[420px] opacity-15" />
-        <div className="container-x relative grid items-start gap-12 py-20 lg:grid-cols-2 lg:gap-16">
+        <div className="container-x relative grid items-start gap-8 py-12 md:gap-12 md:py-20 lg:grid-cols-2 lg:gap-16">
           <Reveal className="lg:sticky lg:top-36">
             <img
               data-parallax
@@ -79,11 +80,11 @@ export default function AboutUs() {
               className="aspect-4/3 w-full object-cover"
             />
           </Reveal>
-          <Reveal delay={0.15} className="space-y-6">
+          <Reveal delay={0.15} className="space-y-4 md:space-y-6">
             {about.story.map((para, i) => (
               <p
                 key={para.slice(0, 30)}
-                className="text-lg leading-relaxed text-gray-800"
+                className="leading-relaxed text-gray-800 md:text-lg"
               >
                 {para}
               </p>
@@ -94,17 +95,17 @@ export default function AboutUs() {
 
       {/* Mission / Vision */}
       <section className="grid bg-magenta md:grid-cols-2">
-        <Reveal className="rounded-br-[80px] bg-amber-deep px-8 py-12 text-white md:px-14">
-          <h2 className="mb-5 text-2xl font-bold uppercase">Our mission</h2>
-          <p className="max-w-lg text-xl leading-snug">{about.mission}</p>
+        <Reveal className="rounded-br-[60px] bg-amber-deep px-6 py-10 text-white md:rounded-br-[80px] md:px-14 md:py-12">
+          <h2 className="mb-4 text-xl font-bold uppercase md:mb-5 md:text-2xl">Our mission</h2>
+          <p className="max-w-lg text-lg leading-snug md:text-xl">{about.mission}</p>
         </Reveal>
         <div className="relative bg-white">
           <Reveal
             delay={0.15}
-            className="h-full rounded-br-[80px] bg-magenta px-8 py-12 text-white md:px-6"
+            className="h-full rounded-br-[60px] bg-magenta px-6 py-10 text-white md:rounded-br-[80px] md:py-12"
           >
-            <h2 className="mb-5 text-2xl font-bold uppercase">Our vision</h2>
-            <p className="max-w-lg text-lg leading-snug">{about.vision}</p>
+            <h2 className="mb-4 text-xl font-bold uppercase md:mb-5 md:text-2xl">Our vision</h2>
+            <p className="max-w-lg leading-snug md:text-lg">{about.vision}</p>
           </Reveal>
         </div>
       </section>
@@ -112,15 +113,15 @@ export default function AboutUs() {
       {/* Values */}
       <section className="relative overflow-hidden">
         <LogoShapes className="absolute top-24 -left-24 w-[460px] opacity-10" />
-        <div className="container-x relative grid gap-12 py-16 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="container-x relative grid gap-8 py-12 md:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
           <Reveal>
             <h2 className="text-4xl leading-[0.95] font-medium text-magenta uppercase md:text-6xl">
               Our
               <br />
               values
             </h2>
-            <p className="mt-2 text-2xl font-medium md:text-3xl">What guides us</p>
-            <p className="mt-8 max-w-md text-xl leading-snug">
+            <p className="mt-2 text-xl font-medium md:text-3xl">What guides us</p>
+            <p className="mt-5 max-w-md text-lg leading-snug md:mt-8 md:text-xl">
               To serve vulnerable communities without discrimination by improving access to
               healthcare, education, sustainable livelihoods, shelter, clean water, and community
               facilities.
@@ -141,7 +142,7 @@ export default function AboutUs() {
                     }`}
                   >
                     <h3 className="text-lg font-semibold">{v.title}</h3>
-                    <p className={`mt-4 text-sm leading-snug ${active ? 'text-white' : 'text-gray-800'}`}>
+                    <p className={`mt-2 text-sm leading-snug sm:mt-4 ${active ? 'text-white' : 'text-gray-800'}`}>
                       {v.text}
                     </p>
                   </button>
@@ -154,7 +155,7 @@ export default function AboutUs() {
 
       {/* How we work */}
       <section className="container-x pt-4 pb-4">
-        <Reveal className="flex flex-col justify-between gap-6 bg-magenta px-6 py-10 shadow-lg md:flex-row md:items-center">
+        <Reveal className="flex flex-col justify-between gap-5 bg-magenta px-6 py-8 shadow-lg md:flex-row md:items-center md:gap-6 md:py-10">
           <div>
             <h3 className="text-xl font-medium text-white">How we work</h3>
             <p className="mt-3 max-w-3xl text-sm text-white/90">

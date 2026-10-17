@@ -42,7 +42,7 @@ const Row = ({ label, value, copy = false }: { label: string; value: string; cop
 export default function OtherWaysToGive({ type }: { type: string }) {
   const chosen = GIVING_TYPES.find((t) => t.name === type) ?? GIVING_TYPES[0]
   return (
-    <section className="container-x py-14 md:py-20" aria-labelledby="other-ways-h">
+    <section className="container-x py-10 md:py-20" aria-labelledby="other-ways-h">
       <Reveal>
         <p className="text-lg font-medium text-magenta">Other ways to give</p>
         <h2 id="other-ways-h" className="mt-1 text-2xl font-medium md:text-3xl">
@@ -50,8 +50,8 @@ export default function OtherWaysToGive({ type }: { type: string }) {
         </h2>
       </Reveal>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <Reveal className="rounded-lg border border-gray-200 p-6 shadow-md md:p-8">
+      <div className="mt-6 grid gap-4 md:mt-8 md:gap-6 lg:grid-cols-2">
+        <Reveal className="rounded-lg border border-gray-200 p-5 shadow-md md:p-8">
           <h3 className="flex items-center gap-2 text-xl font-semibold">
             <Smartphone size={22} className="text-[#3aa335]" aria-hidden="true" /> M-Pesa Paybill
           </h3>
@@ -65,10 +65,10 @@ export default function OtherWaysToGive({ type }: { type: string }) {
             </li>
             <li>Enter the amount and your M-Pesa PIN</li>
           </ol>
-          <p className="mt-5 text-sm font-medium text-gray-700">Account numbers:</p>
-          <ul className="mt-2 flex flex-wrap gap-2">
+          <p className="mt-4 text-sm font-medium text-gray-700 md:mt-5">Account numbers:</p>
+          <ul className="mt-2 flex flex-wrap gap-1.5 md:gap-2">
             {GIVING_TYPES.map((t) => (
-              <li key={t.name} className="rounded-full bg-cream px-3 py-1 text-sm">
+              <li key={t.name} className="rounded-full bg-cream px-2.5 py-0.5 text-sm md:px-3 md:py-1">
                 {t.name}: <strong>{t.account}</strong>
               </li>
             ))}
@@ -76,7 +76,7 @@ export default function OtherWaysToGive({ type }: { type: string }) {
           <p className="mt-4 text-sm text-gray-600">Paybill name: {PAYBILL_NAME}</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="rounded-lg border border-gray-200 p-6 shadow-md md:p-8">
+        <Reveal delay={0.1} className="rounded-lg border border-gray-200 p-5 shadow-md md:p-8">
           <h3 className="flex items-center gap-2 text-xl font-semibold">
             <Landmark size={22} className="text-magenta" aria-hidden="true" /> Bank transfer
           </h3>
