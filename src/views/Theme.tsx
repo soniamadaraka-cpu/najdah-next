@@ -1,0 +1,132 @@
+'use client'
+
+import Link from 'next/link'
+import { motion } from 'motion/react'
+import { Plus } from 'lucide-react'
+import { Reveal } from '@/lib/motion'
+import { themes, themePath } from '@/data/themes'
+import FundTheWork from '@/components/FundTheWork'
+
+export default function Theme({ slug }: { slug: string }) {
+  const theme = themes.find((t) => t.slug === slug)!
+
+  const others = themes.filter((t) => t.slug !== slug)
+
+  return (
+    <div>
+      {/* Photo dome, as on Our work */}
+      <section className="relative overflow-hidden rounded-b-[50%_18%] border-b-[6px] border-amber md:rounded-b-[50%_30%]">
+        <motion.img
+          key={theme.hero}
+          src={theme.hero}
+          alt=""
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.4, ease: 'easeOut' }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative mx-auto max-w-3xl px-6 pt-16 pb-24 text-center text-white md:pt-24 md:pb-36">
+          <motion.nav aria-label="Breadcrumb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="on-dark text-sm">
+            <Link href="/our-work" className="underline underline-offset-4">
+              Our work
+            </Link>
+            <span className="mx-2 text-amber" aria-hidden="true">/</span>
+            <span aria-current="page">{theme.title}</span>
+          </motion.nav>
+          <motion.h1
+            key={theme.title}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.7 }}
+            className="mt-5 text-3xl leading-tight font-extrabold md:text-5xl"
+          >
+            {theme.title}
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.7 }}
+            className="mt-5 text-lg text-white/90"
+          >
+            {theme.tagline}
+          </motion.p>
+        </div>
+      </section>
+
+      {/* Introduction (wording from Najdah's content document) */}
+      <section className="container-x py-16 md:py-20">
+        <Reveal className="max-w-3xl space-y-5">
+          <h2 className="text-lg font-medium text-magenta">About this programme</h2>
+          {theme.intro.map((para) => (
+            <p key={para.slice(0, 40)} className="text-lg leading-relaxed text-gray-800">
+              {para}
+            </p>
+          ))}
+        </Reveal>
+
+        {theme.approaches.length > 0 && (
+          <>
+            <Reveal className="mt-14 max-w-3xl">
+              <h2 className="text-2xl font-medium md:text-3xl">Our approaches</h2>
+              {theme.lead && <p className="mt-3 leading-relaxed text-gray-700">{theme.lead}</p>}
+            </Reveal>
+            {/* cards wrap and centre, so an odd number never leaves a lonely gap */}
+            <div className="mt-8 flex flex-wrap justify-center gap-6">
+              {theme.approaches.map((a, i) => (
+                <Reveal
+                  key={a.title}
+                  delay={(i % 3) * 0.08}
+                  className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+                >
+                  <div className="h-full rounded-b-[48px] border-t-[6px] border-amber bg-cream/60 px-6 pt-6 pb-10 transition-all duration-300 hover:-translate-y-1.5 hover:border-orange hover:shadow-lg">
+                    <h3 className="text-xl font-bold">{a.title}</h3>
+                    <p className="mt-2 leading-relaxed text-gray-700">{a.text}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </>
+        )}
+
+        {theme.closingTitle && (
+          <Reveal className="mt-16 rounded-br-[60px] bg-magenta px-6 py-10 text-white sm:px-10 md:px-14">
+            <h2 className="text-2xl font-bold md:text-3xl">{theme.closingTitle}</h2>
+            <div className="mt-4 max-w-3xl space-y-4">
+              {theme.closing.map((para) => (
+                <p key={para.slice(0, 40)} className="leading-relaxed text-white/90">
+                  {para}
+                </p>
+              ))}
+            </div>
+          </Reveal>
+        )}
+      </section>
+
+      <FundTheWork />
+
+      {/* Other themes */}
+      <section className="container-x py-16">
+        <Reveal>
+          <h2 className="mb-8 text-2xl font-medium md:text-3xl">Explore other themes</h2>
+        </Reveal>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          {others.map((t, i) => (
+            <Reveal key={t.slug} delay={i * 0.05}>
+              <Link
+                href={themePath(t.slug)}
+                className="group flex h-44 flex-col items-center justify-end rounded-b-full bg-amber-deep px-3 pb-8 text-center text-white shadow-md transition-all hover:-translate-y-1 hover:bg-orange-deep"
+              >
+                <span className="text-sm leading-tight font-bold">{t.title}</span>
+                <span className="mt-3 flex h-5 w-5 items-center justify-center rounded-full bg-white text-amber-deep transition-transform group-hover:rotate-90">
+                  <Plus size={14} strokeWidth={3} aria-hidden="true" />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+    </div>
+  )
+}

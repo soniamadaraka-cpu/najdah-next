@@ -1,26 +1,87 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Same styles as the Vite site (najdah-website/src/index.css), so the pages look identical. */
+
+/* Brand colours: the bold set Najdah chose on 2026-10-01 (deeper, more saturated than the design files) */
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-magenta: #9a004e;
+  --color-magenta-dark: #3d0a23;
+  --color-orange: #f25a00;
+  --color-orange-light: #ff7a26;
+  --color-amber: #ff9a00;
+
+  /* Button and text shades follow the brand colours above (Najdah chose the bold set).
+     colours above. Darker values (#c1540d / #ab4a0c / #986004 / #cc8105 / #fbca77) would meet
+     the WCAG AA contrast minimum if that is wanted later. */
+  --color-orange-deep: #f25a00;
+  --color-orange-deeper: #d94f00;
+  --color-amber-deep: #ff9a00;
+  --color-amber-bold: #ff9a00;
+  --color-amber-soft: #ffb000;
+  --color-teal: #006b68;
+  --color-navy: #1b2a5c;
+  --color-cream: #fbe9c8;
+  --color-blush: #e8bbd6;
+  --color-ink: #111111;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  /* 14px base on phones and 15px from tablets up: all text and spacing scale together,
+     so phones show more at once without anything looking cramped */
+  font-size: 87.5%;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (min-width: 768px) {
+  html {
+    font-size: 93.75%;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-white font-sans text-ink antialiased;
+}
+
+/* A clear keyboard focus ring everywhere (mouse clicks don't show it) */
+:focus-visible {
+  outline: 3px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.container-x {
+  @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+}
+
+/* Leaflet map tiles: keep them below the sticky header */
+.leaflet-container {
+  z-index: 0;
+  font-family: inherit;
+}
+
+/* Partner logo strip: one full loop every 40s; pauses on hover or keyboard focus */
+.partner-strip {
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.partner-belt {
+  animation: partner-scroll 40s linear infinite;
+}
+.partner-strip:hover .partner-belt,
+.partner-strip:focus-within .partner-belt {
+  animation-play-state: paused;
+}
+@keyframes partner-scroll {
+  to {
+    transform: translateX(calc(-50% - 0.625rem));
+  }
 }

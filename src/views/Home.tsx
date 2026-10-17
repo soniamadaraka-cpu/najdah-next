@@ -1,0 +1,356 @@
+'use client'
+
+import { useState, type FormEvent } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { motion } from 'motion/react'
+import { ArrowRight, Lock, Plus } from 'lucide-react'
+import { Reveal, CountUp } from '@/lib/motion'
+import { images } from '@/data/images'
+import HeroSlideshow from '@/components/HeroSlideshow'
+import { DONATE_URL } from '@/data/site'
+import { claims, visible, SHOW_DESIGN_SAMPLES } from '@/data/claims'
+import PartnerStrip from '@/components/PartnerStrip'
+import { posts, newsPath } from '@/data/news'
+
+const { homeStats, appeal, stories: storiesClaim } = claims
+// Real figures once confirmed; the design's sample figures on the review copy
+const appealFigures = appeal.raised != null ? appeal : SHOW_DESIGN_SAMPLES ? appeal.design : null
+
+const workAreas = [
+  {
+    title: 'Clean water & Health',
+    items: ['Pure water access', 'Regional clinics', 'Hygiene training'],
+    image: images.workWater,
+    to: '/our-work/water-sanitation-hygiene',
+  },
+  {
+    title: 'Education',
+    items: ['School constructions', 'Learning hubs', 'Global scholarships'],
+    image: images.workEducation,
+    to: '/our-work/education',
+  },
+  {
+    title: 'Sustainable Agriculture',
+    items: ['Resilient farming', 'Boreholes', 'Canal repairs'],
+    image: images.workAgriculture,
+    to: '/our-work/food-security-livelihoods',
+  },
+  {
+    title: 'Livelihood',
+    items: ['Food relief', 'Cash aid', 'Economic empowerment'],
+    image: images.workLivelihood,
+    to: '/our-work/food-security-livelihoods',
+  },
+]
+
+
+const GIVING_TYPES = ['Sadaqah', 'Zakat', 'Qurbani', 'Humanitarian Relief']
+const QUICK_AMOUNTS = [50, 150, 200]
+
+function DonationCard({ id }: { id: string }) {
+  const router = useRouter()
+  const [type, setType] = useState('Sadaqah')
+  const [amount, setAmount] = useState(150)
+  const [custom, setCustom] = useState('')
+
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const chosen = custom ? Number(custom) : amount
+    router.push(`${DONATE_URL}?type=${encodeURIComponent(type)}&amount=${chosen}`)
+  }
+
+  return (
+    <motion.form
+      onSubmit={submit}
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.35, duration: 0.7 }}
+      aria-label="Make a donation"
+      className="w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl"
+    >
+      <div className="flex items-center justify-between bg-magenta px-6 py-3.5 text-white">
+        <span className="text-lg font-medium">Make a donation</span>
+        <span className="flex items-center gap-1 text-sm font-medium text-amber-soft">
+          <Lock size={14} aria-hidden="true" /> Secure
+        </span>
+      </div>
+
+      <div className="space-y-4 p-6">
+        <div className="grid grid-cols-2 gap-1 rounded-2xl bg-gray-100 p-1 text-sm">
+          {GIVING_TYPES.map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setType(t)}
+              aria-pressed={type === t}
+              className={`relative rounded-xl py-2 font-medium transition-colors ${
+                type === t ? 'text-white' : 'text-ink hover:text-magenta'
+              }`}
+            >
+              {type === t && (
+                <motion.span
+                  layoutId={`give-type-${id}`}
+                  className="absolute inset-0 rounded-xl bg-magenta"
+                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                />
+              )}
+              <span className="relative">{t}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-3 gap-3">
+          {QUICK_AMOUNTS.map((a) => {
+            const active = !custom && amount === a
+            return (
+              <button
+                key={a}
+                type="button"
+                onClick={() => {
+                  setAmount(a)
+                  setCustom('')
+                }}
+                aria-pressed={active}
+                className={`rounded-lg border py-2 font-semibold transition-colors ${
+                  active
+                    ? 'border-magenta bg-magenta/10 text-magenta'
+                    : 'border-gray-300 bg-gray-100 text-ink hover:border-magenta'
+                }`}
+              >
+                ${a}
+              </button>
+            )
+          })}
+        </div>
+
+        <input
+          type="number"
+          min="1"
+          inputMode="numeric"
+          value={custom}
+          onChange={(e) => setCustom(e.target.value)}
+          placeholder="$ Another amount"
+          aria-label="Another amount in US dollars"
+          className="w-full rounded-lg border border-gray-300 bg-gray-100 px-4 py-2.5 placeholder:text-gray-600 focus:border-magenta focus:bg-white focus:ring-2 focus:ring-magenta/20 focus:outline-none"
+        />
+
+        <button
+          type="submit"
+          data-shine
+          className="group mx-auto flex w-4/5 items-center justify-center gap-4 rounded-full bg-orange-deep py-2.5 font-medium text-white transition-transform hover:scale-105 hover:bg-orange-deeper"
+        >
+          Donate now
+          <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
+        </button>
+      </div>
+    </motion.form>
+  )
+}
+
+export default function Home() {
+  return (
+    <div>
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <HeroSlideshow photos={images.homeHero} />
+        <div className="absolute inset-0 bg-linear-to-r from-black/75 via-black/55 to-black/40" />
+
+        <div className="container-x relative pt-14 pb-14 md:pt-20">
+          <div className="flex items-start justify-between gap-10">
+          <div className="max-w-2xl">
+              <motion.span
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="inline-block rounded-full bg-orange-deep px-5 py-2 text-xs font-semibold tracking-wide text-white uppercase sm:text-sm"
+              >
+                Emergency · Horn of Africa humanitarian relief
+              </motion.span>
+              <motion.h1
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1, duration: 0.7 }}
+                className="mt-10 text-3xl leading-tight font-extrabold text-white md:text-4xl"
+              >
+                Relief today.
+                <br />
+                Development for tomorrow
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.7 }}
+                className="mt-5 max-w-lg leading-relaxed text-white/90"
+              >
+                Najdah answers the call of vulnerable communities —with emergency response when
+                crisis strikes, and education, health, water and livelihoods that last long after
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.7 }}
+                className="mt-8 flex flex-wrap gap-5"
+              >
+                <Link
+                  href={DONATE_URL}
+                  className="group flex items-center gap-2 rounded-full bg-amber-deep px-8 py-3 font-medium text-white transition-transform hover:scale-105"
+                >
+                  Donate now
+                  <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href="/our-work"
+                  className="rounded-full border-2 border-white px-6 py-2.5 font-medium text-white transition-colors hover:bg-white hover:text-ink"
+                >
+                  Explore our work
+                </Link>
+              </motion.div>
+          </div>
+          <div className="hidden w-95 shrink-0 lg:block">
+            <DonationCard id="wide" />
+          </div>
+          </div>
+
+          {/* On phones and tablets the donation box sits under the text */}
+          <div className="mt-10 lg:hidden">
+            <DonationCard id="narrow" />
+          </div>
+
+          {visible(homeStats) && (
+            <div className="mt-16 grid grid-cols-2 gap-8 md:grid-cols-4 lg:max-w-[70%]">
+              {homeStats.items.map((s, i) => (
+                <Reveal key={s.label} delay={0.4 + i * 0.1} className="text-center">
+                  <CountUp value={s.value} className="text-2xl font-bold text-amber md:text-4xl" />
+                  <div className="mt-1 text-sm tracking-wide text-white uppercase">{s.label}</div>
+                </Reveal>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Four ways we answer the call */}
+      <section className="container-x py-16">
+        <Reveal>
+          <p className="text-lg font-medium text-magenta">Our work</p>
+          <h2 className="mb-10 text-2xl font-medium md:text-3xl">Four ways we answer the call</h2>
+        </Reveal>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {workAreas.map((w, i) => (
+            <Reveal key={w.title} delay={i * 0.1}>
+              <Link
+                data-tilt
+                href={w.to}
+                className="group relative flex h-72 flex-col overflow-hidden rounded-sm p-6 pt-12 text-white shadow-lg sm:h-[440px] sm:pt-20"
+              >
+                <img
+                  src={w.image}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-linear-to-b from-black/30 via-black/55 to-black/80" />
+                <span className="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-white/25 transition-transform duration-500 group-hover:scale-150" />
+                <div className="relative flex flex-1 flex-col">
+                  <h3 className="text-2xl leading-tight font-bold">{w.title}</h3>
+                  <ul className="mt-8 space-y-0.5 text-lg text-white/95">
+                    {w.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <span className="mt-auto flex items-center gap-3 pl-2 text-lg">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white bg-white/10 transition-colors group-hover:bg-white group-hover:text-ink">
+                      <Plus size={18} />
+                    </span>
+                    <span className="underline underline-offset-4">Read more</span>
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Appeal + stories (each part appears once confirmed in data/claims.js) */}
+      {(visible(appeal) || visible(storiesClaim)) && (
+        <section className="container-x pt-12 pb-24">
+          <div className="grid gap-6 md:grid-cols-3">
+            {visible(appeal) && (
+              <Reveal className="h-full">
+                <div className="flex h-full flex-col bg-magenta p-6 text-white shadow-lg">
+                  <span className="mb-3 text-xs font-bold tracking-[0.2em] text-amber-soft uppercase">
+                    Urgent appeal
+                  </span>
+                  <h3 className="text-xl leading-snug font-medium">{appeal.title}</h3>
+                  <p className="mt-4 text-sm text-white/85">{appeal.text}</p>
+                  <div className="mt-auto pt-5">
+                    {appealFigures && (
+                      <>
+                        <div
+                          role="progressbar"
+                          aria-label="Amount raised"
+                          aria-valuemin={0}
+                          aria-valuemax={appealFigures.goal}
+                          aria-valuenow={appealFigures.raised}
+                          className="h-2 overflow-hidden rounded-full bg-pink-300/60"
+                        >
+                          <motion.div
+                            initial={{ width: 0 }}
+                            whileInView={{ width: `${Math.min(100, (appealFigures.raised / appealFigures.goal) * 100)}%` }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 1.4, ease: 'easeOut', delay: 0.2 }}
+                            className="h-full rounded-full bg-amber"
+                          />
+                        </div>
+                        <p className="mt-3 text-sm">
+                          <span className="text-amber-soft">${appealFigures.raised.toLocaleString('en-US')}</span> raised
+                          of ${appealFigures.goal.toLocaleString('en-US')}
+                        </p>
+                      </>
+                    )}
+                    <Link
+                      href={appeal.donateType ? `${DONATE_URL}?type=${encodeURIComponent(appeal.donateType)}` : DONATE_URL}
+                      className="mt-4 inline-block rounded bg-amber-deep px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-orange-deep"
+                    >
+                      Give to this appeal
+                    </Link>
+                  </div>
+                </div>
+              </Reveal>
+            )}
+
+            {visible(storiesClaim) &&
+              posts.slice(0, 2).map((p, i) => (
+                <Reveal key={p.slug} delay={(i + 1) * 0.1} className="h-full">
+                  <Link
+                    href={newsPath(p.slug)}
+                    className="group block h-full overflow-hidden border border-gray-200 bg-white shadow-md transition-shadow hover:shadow-lg"
+                  >
+                    <div className="h-44 overflow-hidden">
+                      <img
+                        src={p.image}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <p className={`mb-2 text-xs font-bold tracking-[0.2em] uppercase ${i ? 'text-teal' : 'text-magenta'}`}>
+                        {p.label} · Field story
+                      </p>
+                      <h3 className="font-medium">{p.title}</h3>
+                      <p className="mt-2 text-sm text-gray-600">{p.homeText ?? p.excerpt}</p>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+          </div>
+        </section>
+      )}
+
+      {/* Partner logos, just above "Stay close to the work" (Najdah's request) */}
+      <PartnerStrip className="bg-cream/50" />
+    </div>
+  )
+}
