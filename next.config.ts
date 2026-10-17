@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_PREVIEW: isPreview ? 'true' : 'false',
     NEXT_PUBLIC_DEV: process.env.NODE_ENV === 'development' ? 'true' : 'false',
+    NEXT_PUBLIC_FORMS_ON: process.env.FORMS_ON === 'true' ? 'true' : 'false',
   },
   // The website calls /api/... on its own address and Next.js forwards it to the backend
   async rewrites() {

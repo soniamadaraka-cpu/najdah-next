@@ -17,6 +17,9 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { api, type ApiError } from '@/lib/api'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 
 // What the backend sends (MongoDB documents, with `id` and `created_at`)
 type Message = { id: string; name: string; email: string; subject: string; message: string; handled: boolean; created_at: string }
@@ -70,22 +73,15 @@ function Login({ onDone }: { onDone: () => void }) {
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl">
         <img src="/logo.png" alt="Najdah" className="mx-auto h-12" />
         <h1 className="mt-6 text-center text-xl font-semibold">Staff dashboard</h1>
-        <input
-          name="password"
-          type="password"
-          required
-          autoFocus
-          placeholder="Password"
-          aria-label="Password"
-          className="mt-6 w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-magenta focus:ring-2 focus:ring-magenta/20 focus:outline-none"
-        />
+        {/* shadcn/ui components (src/components/ui), in Najdah's colours */}
+        <Label htmlFor="admin-password" className="mt-6 mb-2">
+          Password
+        </Label>
+        <Input id="admin-password" name="password" type="password" required autoFocus className="h-11 px-4 focus-visible:outline-none" />
         {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
-        <button
-          disabled={busy}
-          className="mt-5 w-full rounded-full bg-magenta py-3 font-semibold text-white hover:bg-magenta-dark disabled:opacity-60"
-        >
+        <Button type="submit" disabled={busy} className="mt-5 h-11 w-full rounded-full text-base font-semibold">
           {busy ? 'Signing in…' : 'Sign in'}
-        </button>
+        </Button>
         <Link href="/" className="mt-5 block text-center text-sm text-gray-500 hover:text-magenta">
           ← Back to website
         </Link>

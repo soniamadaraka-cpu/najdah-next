@@ -1,4 +1,4 @@
-import { IS_PREVIEW } from './env'
+import { FORMS_ON } from './env'
 
 // The website calls its own /api/... address; next.config.ts forwards it to the Express backend
 // (BACKEND_URL). Same address = no cross-site trouble, and the staff login cookie just works.
@@ -11,7 +11,7 @@ export class ApiError extends Error {
 // Small wrapper around fetch for the Najdah API: sends JSON, throws readable errors.
 export async function api<T = Record<string, unknown>>(path: string, { method = 'GET', body }: ApiOptions = {}): Promise<T> {
   // The review copy has no backend behind it, so say so plainly instead of failing
-  if (IS_PREVIEW) {
+  if (!FORMS_ON) {
     throw new ApiError('This is a preview of the new website, so forms are switched off for now.')
   }
   let res: Response
