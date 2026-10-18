@@ -74,8 +74,8 @@ export function Privacy() {
             <tr className="border-b border-gray-200">
               <td className="py-2 pr-4">Donate by card</td>
               <td className="py-2 pr-4">
-                The amount and type of gift, your name and email if you give them, and a payment reference. You enter
-                your card details on Stripe's page; we never see or store them.
+                The amount and type of gift, your email, your name if you give it, and a payment reference. You enter
+                your card details on Pesapal's page; we never see or store them.
               </td>
               <td className="py-2">Process your gift, send a receipt and keep financial records</td>
             </tr>
@@ -98,10 +98,10 @@ export function Privacy() {
           <strong>Safaricom</strong> processes M-Pesa payments.
         </li>
         <li>
-          <strong>Stripe</strong> processes card payments. Stripe may process data outside Kenya under its own
-          safeguards; see{' '}
-          <a href="https://stripe.com/privacy" className="text-magenta underline">
-            Stripe's privacy policy
+          <strong>Pesapal</strong>, a payment service provider authorised by the Central Bank of Kenya, processes card
+          payments; see{' '}
+          <a href="https://www.pesapal.com/privacy-policy" className="text-magenta underline">
+            Pesapal's privacy policy
           </a>
           .
         </li>
@@ -230,10 +230,10 @@ export function Refunds() {
       <H>Making a donation</H>
       <ul className="list-disc space-y-2 pl-6">
         <li>M-Pesa gifts are in Kenyan shillings. You confirm the payment with your M-Pesa PIN on your phone.</li>
-        <li>Card gifts are processed by Stripe in the currency shown on the donation form.</li>
+        <li>Card gifts are processed by Pesapal in the currency shown on the donation form.</li>
         <li>
-          Receipts: Safaricom sends an M-Pesa confirmation SMS. For card gifts, Stripe emails a receipt if you give
-          your email address.
+          Receipts: Safaricom sends an M-Pesa confirmation SMS. For card gifts, Pesapal sends a payment confirmation
+          to the email address you give.
         </li>
       </ul>
 
@@ -280,9 +280,9 @@ export function Cookies() {
       <H>Other services</H>
       <ul className="list-disc space-y-2 pl-6">
         <li>
-          When you pay by card you move to Stripe's checkout page, where Stripe's own cookies apply (see{' '}
-          <a href="https://stripe.com/legal/cookies-policy" className="text-magenta underline">
-            Stripe's cookie policy
+          When you pay by card you move to Pesapal's payment page, where Pesapal's own cookies apply (see{' '}
+          <a href="https://www.pesapal.com/cookie-policy" className="text-magenta underline">
+            Pesapal's cookie policy
           </a>
           ).
         </li>

@@ -52,8 +52,12 @@ export default function Donate() {
   const [method, setMethod] = useState<Method>('mpesa')
   const [amount, setAmount] = useState(1000)
   const [custom, setCustom] = useState('')
-  const [phase, setPhase] = useState('form') // form | sending | waiting | paid | failed
+  // Back from Pesapal's payment page (?status=return&id=...): confirm the result with the server
+  const backId = params.get('status') === 'return' ? params.get('id') : null
+  const [phase, setPhase] = useState(backId ? 'checking' : 'form') // form | sending | waiting | checking | paid | failed
   const [error, setError] = useState('')
+  // The gift as the server recorded it (shown on the thank-you message after a card payment)
+  const [gift, setGift] = useState<{ type: string; amount: number; currency: string } | null>(null)
   const pollRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   const currency = method === 'mpesa' ? 'KES' : (options?.card && options.card.currency) || 'USD'
@@ -77,7 +81,7 @@ export default function Donate() {
     return () => clearTimeout(pollRef.current)
   }, [])
 
-  // Returning from Stripe Checkout
+  // ?status=cancelled when the donor cancels on Pesapal's page
   const returned = params.get('status')
 
   const pickMethod = (m: Method) => {
@@ -90,8 +94,17 @@ export default function Donate() {
   const poll = (id: string, tries = 0) => {
     pollRef.current = setTimeout(async () => {
       try {
-        const { status, note } = await api<{ status: string; note: string | null }>(`/donations/${id}/status`)
-        if (status === 'paid') return setPhase('paid')
+        const { status, note, ...recorded } = await api<{
+          status: string
+          note: string | null
+          type: string
+          amount: number
+          currency: string
+        }>(`/donations/${id}/status`)
+        if (status === 'paid') {
+          setGift(recorded)
+          return setPhase('paid')
+        }
         if (status === 'failed') {
           setError(note || 'The payment was not completed.')
           return setPhase('failed')
@@ -106,6 +119,10 @@ export default function Donate() {
       poll(id, tries + 1)
     }, POLL_MS)
   }
+
+  useEffect(() => {
+    if (backId) poll(backId)
+  }, [backId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -137,19 +154,19 @@ export default function Donate() {
     clearTimeout(pollRef.current)
     setPhase('form')
     setError('')
+    setGift(null)
     router.replace('/donate', { scroll: false })
   }
 
   const nothingOn = options && !options.mpesa && !options.card
 
   let body
-  if (returned === 'success') {
+  if (phase === 'checking') {
     body = (
-      <Result icon={CheckCircle2} tone="text-teal" title="Thank you for your gift">
-        Your card donation was received. A receipt is on its way to your email.
-        <button onClick={reset} className="mt-6 block w-full font-medium text-magenta underline">
-          Make another donation
-        </button>
+      <Result icon={CreditCard} tone="text-magenta animate-pulse" title="Confirming your payment">
+        <span className="flex items-center justify-center gap-2 text-sm text-gray-500">
+          <Loader2 size={16} className="animate-spin" /> Checking with Pesapal…
+        </span>
       </Result>
     )
   } else if (returned === 'cancelled') {
@@ -180,8 +197,8 @@ export default function Donate() {
   } else if (phase === 'paid') {
     body = (
       <Result icon={CheckCircle2} tone="text-teal" title="Thank you — payment received">
-        Your {type} of KES {finalAmount.toLocaleString()} has been received. May it be accepted from
-        you.
+        Your {gift?.type ?? type} of {gift?.currency ?? currency}{' '}
+        {(gift?.amount ?? finalAmount).toLocaleString()} has been received. May it be accepted from you.
         <button onClick={reset} className="mt-6 block w-full font-medium text-magenta underline">
           Make another donation
         </button>
@@ -312,8 +329,9 @@ export default function Donate() {
           <input
             name="email"
             type="email"
+            required
             autoComplete="email"
-            placeholder="Email for your receipt (optional)"
+            placeholder="Email for your receipt"
             aria-label="Email"
             className={field}
           />
@@ -342,7 +360,7 @@ export default function Donate() {
           <Lock size={12} />
           {method === 'mpesa'
             ? 'You will confirm with your M-Pesa PIN on your phone'
-            : 'You will pay on Stripe’s secure checkout page'}
+            : 'You will pay on Pesapal’s secure payment page'}
         </p>
         <p className="text-center text-xs text-gray-600">
           By donating you agree to our{' '}
@@ -382,7 +400,7 @@ export default function Donate() {
               </span>
             </div>
 
-              <div key={returned || phase}>
+              <div key={returned === 'cancelled' ? returned : phase}>
                 {options ? (
                   body
                 ) : (
