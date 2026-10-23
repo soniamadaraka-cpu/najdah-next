@@ -1,4 +1,5 @@
-export type Place = { name: string; role?: string; coords: [number, number] }
+// `name` is the English name (also the key); `label` is the name shown, in the visitor's language
+export type Place = { name: string; label?: string; role?: string; coords: [number, number] }
 
 // Head office: 5th Floor, Consolidated Bank Building, off Koinange Street (pin on Koinange Street)
 export const headquarters: Place = { name: 'Nairobi', role: 'Headquarters, Koinange Street', coords: [-1.2861, 36.8197] }

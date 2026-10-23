@@ -5,14 +5,10 @@ import { Reveal, CountUp } from '@/lib/motion'
 import { images, altFor } from '@/data/images'
 import HeroSlideshow from '@/components/HeroSlideshow'
 import { media } from '@/data/claims'
-import { about } from '@/data/about'
+import { useT } from '@/i18n/LangProvider'
 
-const facts = [
-  { value: '2012', label: 'founded by professionals from the region' },
-  { value: '8', label: 'core programs from relief to development' },
-  { value: '20+', label: 'counties reached across Kenya' },
-  { value: '7', label: 'field offices in the ASAL regions' },
-]
+// The numbers; their labels are in the language files (about.facts)
+const FACTS = ['2012', '8', '20+', '7']
 
 
 // Faded logo "people" shapes used as background decoration, as in the design
@@ -31,6 +27,9 @@ function LogoShapes({ className = '' }) {
 }
 
 export default function AboutUs() {
+  const t = useT()
+  const about = t.about
+  const facts = FACTS.map((value, i) => ({ value, label: about.facts[i] }))
   const [reportNote, setReportNote] = useState(false)
   const [activeValue, setActiveValue] = useState(0)
 
@@ -43,16 +42,14 @@ export default function AboutUs() {
         <div className="container-x relative grid gap-8 py-10 md:py-20 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
           <Reveal>
             <h1 className="max-w-xl text-2xl leading-snug font-bold text-amber md:text-4xl">
-              Najdah Organization for Relief and Development (NORD)
+              {about.heroTitle}
             </h1>
             <p className="mt-5 max-w-lg leading-relaxed text-white md:mt-10">
-              We work hand in hand with people facing recurring drought, flooding, clan conflict,
-              and historical marginalization — building not just emergency response, but dignity,
-              resilience, and a real pathway forward.
+              {about.heroText}
             </p>
           </Reveal>
           {/* Phones and tablets: a 2 × 2 grid, number above its label. Laptops: one row per fact. */}
-          <div className="grid grid-cols-2 gap-x-6 lg:block lg:pl-10">
+          <div className="grid grid-cols-2 gap-x-6 lg:block lg:ps-10">
             {facts.map((f, i) => (
               <Reveal
                 key={f.label}
@@ -60,7 +57,7 @@ export default function AboutUs() {
                 className="flex flex-col gap-1 border-b border-white/60 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:py-5"
               >
                 <CountUp value={f.value} className="text-2xl font-medium text-amber md:text-3xl" />
-                <span className="text-sm leading-snug font-semibold text-white lg:max-w-52 lg:text-right lg:text-[15px]">{f.label}</span>
+                <span className="text-sm leading-snug font-semibold text-white lg:max-w-52 lg:text-end lg:text-[15px]">{f.label}</span>
               </Reveal>
             ))}
           </div>
@@ -69,7 +66,7 @@ export default function AboutUs() {
 
       {/* Story */}
       <section className="relative overflow-hidden bg-cream">
-        <LogoShapes className="absolute -top-6 -right-16 w-[420px] opacity-15" />
+        <LogoShapes className="absolute -top-6 -end-16 w-[420px] opacity-15" />
         <div className="container-x relative grid items-start gap-8 py-12 md:gap-12 md:py-20 lg:grid-cols-2 lg:gap-16">
           <Reveal className="lg:sticky lg:top-36">
             <img
@@ -95,36 +92,34 @@ export default function AboutUs() {
 
       {/* Mission / Vision */}
       <section className="grid bg-magenta md:grid-cols-2">
-        <Reveal className="rounded-br-[60px] bg-amber-deep px-6 py-10 text-white md:rounded-br-[80px] md:px-14 md:py-12">
-          <h2 className="mb-4 text-xl font-bold uppercase md:mb-5 md:text-2xl">Our mission</h2>
-          <p className="max-w-lg text-lg leading-snug md:text-xl">{about.mission}</p>
+        <Reveal className="rounded-ee-[60px] bg-amber-deep px-6 py-10 text-white md:rounded-ee-[80px] md:px-14 md:py-12">
+          <h2 className="mb-4 text-xl font-bold uppercase md:mb-5 md:text-2xl">{about.mission}</h2>
+          <p className="max-w-lg text-lg leading-snug md:text-xl">{about.missionText}</p>
         </Reveal>
         <div className="relative bg-white">
           <Reveal
             delay={0.15}
-            className="h-full rounded-br-[60px] bg-magenta px-6 py-10 text-white md:rounded-br-[80px] md:py-12"
+            className="h-full rounded-ee-[60px] bg-magenta px-6 py-10 text-white md:rounded-ee-[80px] md:py-12"
           >
-            <h2 className="mb-4 text-xl font-bold uppercase md:mb-5 md:text-2xl">Our vision</h2>
-            <p className="max-w-lg leading-snug md:text-lg">{about.vision}</p>
+            <h2 className="mb-4 text-xl font-bold uppercase md:mb-5 md:text-2xl">{about.vision}</h2>
+            <p className="max-w-lg leading-snug md:text-lg">{about.visionText}</p>
           </Reveal>
         </div>
       </section>
 
       {/* Values */}
       <section className="relative overflow-hidden">
-        <LogoShapes className="absolute top-24 -left-24 w-[460px] opacity-10" />
+        <LogoShapes className="absolute top-24 -start-24 w-[460px] opacity-10" />
         <div className="container-x relative grid gap-8 py-12 md:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
           <Reveal>
             <h2 className="text-4xl leading-[0.95] font-medium text-magenta uppercase md:text-6xl">
-              Our
+              {about.valuesTitle1}
               <br />
-              values
+              {about.valuesTitle2}
             </h2>
-            <p className="mt-2 text-xl font-medium md:text-3xl">What guides us</p>
+            <p className="mt-2 text-xl font-medium md:text-3xl">{about.valuesKicker}</p>
             <p className="mt-5 max-w-md text-lg leading-snug md:mt-8 md:text-xl">
-              To serve vulnerable communities without discrimination by improving access to
-              healthcare, education, sustainable livelihoods, shelter, clean water, and community
-              facilities.
+              {about.valuesText}
             </p>
           </Reveal>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -137,7 +132,7 @@ export default function AboutUs() {
                   <button
                     onMouseEnter={() => setActiveValue(i)}
                     onFocus={() => setActiveValue(i)}
-                    className={`h-full w-full border p-5 text-left shadow-md transition-colors duration-300 ${wide ? '' : 'sm:min-h-[240px]'} ${
+                    className={`h-full w-full border p-5 text-start shadow-md transition-colors duration-300 ${wide ? '' : 'sm:min-h-[240px]'} ${
                       active ? 'border-magenta bg-magenta text-white' : 'border-gray-300 bg-white'
                     }`}
                   >
@@ -157,21 +152,19 @@ export default function AboutUs() {
       <section className="container-x pt-4 pb-4">
         <Reveal className="flex flex-col justify-between gap-5 bg-magenta px-6 py-8 shadow-lg md:flex-row md:items-center md:gap-6 md:py-10">
           <div>
-            <h3 className="text-xl font-medium text-white">How we work</h3>
+            <h3 className="text-xl font-medium text-white">{about.howTitle}</h3>
             <p className="mt-3 max-w-3xl text-sm text-white/90">
-              Community-led design · Partnership with local authorities and faith leaders ·
-              Accountability to the people we serve · Anticipatory action before crises ·
-              Transparent reporting to every donor.
+              {about.howText}
             </p>
           </div>
           {/* As in the design. Until the report file arrives (data/claims.js), it says so instead of going nowhere */}
-          <div className="shrink-0 self-start md:self-center md:text-right">
+          <div className="shrink-0 self-start md:self-center md:text-end">
             {media.annualReport ? (
               <a
                 href={media.annualReport}
                 className="inline-block rounded bg-amber-deep px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-deep"
               >
-                Read our annual report
+                {about.report}
               </a>
             ) : (
               <>
@@ -179,10 +172,10 @@ export default function AboutUs() {
                   onClick={() => setReportNote(true)}
                   className="rounded bg-amber-deep px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-deep"
                 >
-                  Read our annual report
+                  {about.report}
                 </button>
                 <p role="status" className="mt-2 text-sm text-white/90">
-                  {reportNote ? 'The annual report will be available here soon.' : ''}
+                  {reportNote ? about.reportSoon : ''}
                 </p>
               </>
             )}

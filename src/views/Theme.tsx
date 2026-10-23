@@ -1,6 +1,7 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
+import { useT } from '@/i18n/LangProvider'
 import { motion } from 'motion/react'
 import { Plus } from 'lucide-react'
 import { Reveal } from '@/lib/motion'
@@ -8,9 +9,11 @@ import { themes, themePath } from '@/data/themes'
 import FundTheWork from '@/components/FundTheWork'
 
 export default function Theme({ slug }: { slug: string }) {
-  const theme = themes.find((t) => t.slug === slug)!
+  const t = useT()
+  // photo from data/themes.ts, words in the visitor's language
+  const theme = { ...themes.find((th) => th.slug === slug)!, ...t.themes[slug] }
 
-  const others = themes.filter((t) => t.slug !== slug)
+  const others = themes.filter((th) => th.slug !== slug)
 
   return (
     <div>
@@ -27,9 +30,9 @@ export default function Theme({ slug }: { slug: string }) {
         />
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative mx-auto max-w-3xl px-6 pt-10 pb-16 text-center text-white md:pt-24 md:pb-36">
-          <motion.nav aria-label="Breadcrumb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="on-dark text-sm">
+          <motion.nav aria-label={t.work.breadcrumb} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="on-dark text-sm">
             <Link href="/our-work" className="underline underline-offset-4">
-              Our work
+              {t.nav.work}
             </Link>
             <span className="mx-2 text-amber" aria-hidden="true">/</span>
             <span aria-current="page">{theme.title}</span>
@@ -57,7 +60,7 @@ export default function Theme({ slug }: { slug: string }) {
       {/* Introduction (wording from Najdah's content document) */}
       <section className="container-x py-10 md:py-20">
         <Reveal className="max-w-3xl space-y-5">
-          <h2 className="text-lg font-medium text-magenta">About this programme</h2>
+          <h2 className="text-lg font-medium text-magenta">{t.work.aboutProgramme}</h2>
           {theme.intro.map((para) => (
             <p key={para.slice(0, 40)} className="text-lg leading-relaxed text-gray-800">
               {para}
@@ -68,7 +71,7 @@ export default function Theme({ slug }: { slug: string }) {
         {theme.approaches.length > 0 && (
           <>
             <Reveal className="mt-10 max-w-3xl md:mt-14">
-              <h2 className="text-2xl font-medium md:text-3xl">Our approaches</h2>
+              <h2 className="text-2xl font-medium md:text-3xl">{t.work.approaches}</h2>
               {theme.lead && <p className="mt-3 leading-relaxed text-gray-700">{theme.lead}</p>}
             </Reveal>
             {/* cards wrap and centre, so an odd number never leaves a lonely gap */}
@@ -90,7 +93,7 @@ export default function Theme({ slug }: { slug: string }) {
         )}
 
         {theme.closingTitle && (
-          <Reveal className="mt-10 rounded-br-[60px] bg-magenta px-6 py-8 md:mt-16 md:py-10 text-white sm:px-10 md:px-14">
+          <Reveal className="mt-10 rounded-ee-[60px] bg-magenta px-6 py-8 md:mt-16 md:py-10 text-white sm:px-10 md:px-14">
             <h2 className="text-2xl font-bold md:text-3xl">{theme.closingTitle}</h2>
             <div className="mt-4 max-w-3xl space-y-4">
               {theme.closing.map((para) => (
@@ -108,16 +111,16 @@ export default function Theme({ slug }: { slug: string }) {
       {/* Other themes */}
       <section className="container-x py-10 md:py-16">
         <Reveal>
-          <h2 className="mb-6 text-2xl font-medium md:mb-8 md:text-3xl">Explore other themes</h2>
+          <h2 className="mb-6 text-2xl font-medium md:mb-8 md:text-3xl">{t.work.otherThemes}</h2>
         </Reveal>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          {others.map((t, i) => (
-            <Reveal key={t.slug} delay={i * 0.05}>
+          {others.map((th, i) => (
+            <Reveal key={th.slug} delay={i * 0.05}>
               <Link
-                href={themePath(t.slug)}
+                href={themePath(th.slug)}
                 className="group flex h-44 flex-col items-center justify-end rounded-b-full bg-amber-deep px-3 pb-8 text-center text-white shadow-md transition-all hover:-translate-y-1 hover:bg-orange-deep"
               >
-                <span className="text-sm leading-tight font-bold">{t.title}</span>
+                <span className="text-sm leading-tight font-bold">{t.themes[th.slug].title}</span>
                 <span className="mt-3 flex h-5 w-5 items-center justify-center rounded-full bg-white text-amber-deep transition-transform group-hover:rotate-90">
                   <Plus size={14} strokeWidth={3} aria-hidden="true" />
                 </span>

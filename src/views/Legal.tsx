@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import Link from 'next/link'
+import Link from '@/components/Link'
+import EnglishOnly from '@/components/EnglishOnly'
 import { org, LEGAL_UPDATED } from '@/data/org'
 
 // The four legal pages share one layout. Wording reflects what the site actually does
@@ -7,11 +8,13 @@ import { org, LEGAL_UPDATED } from '@/data/org'
 
 function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   return (
+    <EnglishOnly>
     <article className="container-x max-w-3xl py-14 md:py-20">
       <h1 className="text-3xl font-bold md:text-4xl">{title}</h1>
       <p className="mt-3 text-sm text-gray-600">Last updated: {LEGAL_UPDATED}</p>
       <div className="legal mt-10 space-y-5 leading-relaxed text-gray-800">{children}</div>
     </article>
+    </EnglishOnly>
   )
 }
 

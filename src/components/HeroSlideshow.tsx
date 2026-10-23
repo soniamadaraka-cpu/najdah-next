@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Pause, Play } from 'lucide-react'
+import { useT } from '@/i18n/LangProvider'
 
 const INTERVAL = 6500
 
@@ -11,6 +12,7 @@ const INTERVAL = 6500
 type HeroSlideshowProps = { photos: string[]; className?: string; position?: string; showDots?: boolean }
 
 export default function HeroSlideshow({ photos, className = '', position = 'center', showDots = true }: HeroSlideshowProps) {
+  const t = useT()
   const [index, setIndex] = useState(0)
   const reduce = useReducedMotion()
   // Visitors can pause the slideshow; it starts paused for people who ask for less motion.
@@ -64,23 +66,23 @@ export default function HeroSlideshow({ photos, className = '', position = 'cent
       </div>
 
       {photos.length > 1 && !reduce && (
-        <div className="on-dark absolute right-5 bottom-5 z-10 flex items-center gap-2 sm:right-8 lg:right-12">
+        <div className="on-dark absolute end-5 bottom-5 z-10 flex items-center gap-2 sm:end-8 lg:end-12">
           <button
             onClick={() => setPaused((v) => !v)}
-            aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
-            className="mr-1 flex h-7 w-7 items-center justify-center rounded-full bg-black/30 text-white transition-colors hover:bg-black/50"
+            aria-label={paused ? t.slideshow.play : t.slideshow.pause}
+            className="me-1 flex h-7 w-7 items-center justify-center rounded-full bg-black/30 text-white transition-colors hover:bg-black/50"
           >
             {paused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
           </button>
         </div>
       )}
       {showDots && photos.length > 1 && (
-        <div className="on-dark absolute right-14 bottom-5 z-10 flex gap-2 sm:right-17 lg:right-21">
+        <div className="on-dark absolute end-14 bottom-5 z-10 flex gap-2 sm:end-17 lg:end-21">
           {photos.map((p, i) => (
             <button
               key={p}
               onClick={() => setIndex(i)}
-              aria-label={`Show photo ${i + 1}`}
+              aria-label={t.slideshow.show(i + 1)}
               aria-current={i === index ? 'true' : undefined}
               className="group py-2"
             >

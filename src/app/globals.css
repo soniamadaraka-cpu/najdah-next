@@ -8,7 +8,8 @@
 
 /* Brand colours: the bold set Najdah chose on 2026-10-01 (deeper, more saturated than the design files) */
 @theme {
-  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /* Inter has no Arabic letters, so Arabic text uses Noto Sans Arabic */
+  --font-sans: 'Inter Variable', 'Inter', 'Noto Sans Arabic Variable', ui-sans-serif, system-ui, sans-serif;
 
   --color-magenta: #9a004e;
   --color-magenta-dark: #3d0a23;
@@ -33,13 +34,13 @@
 
 html {
   scroll-behavior: smooth;
-  /* 14px base on phones and 15px from tablets up: all text and spacing scale together,
-     so phones show more at once without anything looking cramped */
-  font-size: 87.5%;
+  /* 15px base on phones and 16px from tablets up: all text and spacing scale together.
+     (Najdah asked for everything a little larger on 2026-10-23; it was 14px / 15px.) */
+  font-size: 93.75%;
 }
 @media (min-width: 768px) {
   html {
-    font-size: 93.75%;
+    font-size: 100%;
   }
 }
 

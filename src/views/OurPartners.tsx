@@ -1,17 +1,18 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/Link'
+import { useT } from '@/i18n/LangProvider'
 import { motion } from 'motion/react'
 import { Reveal } from '@/lib/motion'
 import { images } from '@/data/images'
 import HeroSlideshow from '@/components/HeroSlideshow'
 import { PARTNER_URL } from '@/data/site'
 import { partners } from '@/data/partners'
-import { about } from '@/data/about'
 
 
 export default function OurPartners() {
+  const t = useT()
   const [hovered, setHovered] = useState(0)
 
   return (
@@ -26,15 +27,15 @@ export default function OurPartners() {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-br-[50px] bg-[#ae0057] px-6 py-8 text-white sm:rounded-br-[70px] sm:px-10 md:py-16 lg:mr-[16%]"
+            className="rounded-ee-[50px] bg-[#ae0057] px-6 py-8 text-white sm:rounded-ee-[70px] sm:px-10 md:py-16 lg:me-[16%]"
           >
             <h1 className="text-2xl leading-tight font-bold sm:text-3xl md:text-4xl">
-              Credibility built
+              {t.partners.heroTitle1}
               <br />
-              on partnership
+              {t.partners.heroTitle2}
             </h1>
             <p className="mt-5 max-w-md leading-relaxed md:mt-10 md:leading-loose">
-              {about.story[2].replace('Our credibility is built on partnership. ', '')}
+              {t.partners.heroText}
             </p>
           </motion.div>
         </div>
@@ -43,7 +44,7 @@ export default function OurPartners() {
       {/* Partner grid */}
       <section className="container-x py-10 md:py-20">
         <Reveal as="h2" className="mb-6 text-center text-2xl font-bold md:mb-14 md:text-4xl">
-          Our partners
+          {t.partners.title}
         </Reveal>
         {/* two logos per row on phones, three from tablets up */}
         <div
@@ -66,7 +67,7 @@ export default function OurPartners() {
                     <img src={p.logo} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
                   </span>
                   <span className="text-sm leading-snug sm:text-lg">{p.name}</span>
-                  {p.note && <span className={`text-xs sm:text-sm ${on ? 'text-white' : 'text-gray-500'}`}>{p.note}</span>}
+                  {p.note && <span className={`text-xs sm:text-sm ${on ? 'text-white' : 'text-gray-500'}`}>{t.partners.international}</span>}
                 </div>
               </Reveal>
             )
@@ -75,7 +76,7 @@ export default function OurPartners() {
       </section>
 
       {/* Become a partner */}
-      <section className="relative overflow-hidden rounded-br-[40px]">
+      <section className="relative overflow-hidden rounded-ee-[40px]">
         <img
           data-parallax
           src={images.partnersBanner}
@@ -87,17 +88,17 @@ export default function OurPartners() {
         <Reveal className="container-x relative flex flex-col gap-6 py-10 text-white md:flex-row md:items-end md:justify-between md:gap-8 md:px-24 md:py-20">
           <div>
             <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">
-              Partner with us on Charity &amp; Community Development
+              {t.partners.ctaTitle}
             </h2>
             <p className="mt-4 max-w-xl md:mt-6 md:text-xl">
-              We welcome institutional partners, county governments and community organisations.
+              {t.partners.ctaText}
             </p>
           </div>
           <Link
             href={PARTNER_URL}
             className="shrink-0 self-start rounded-full bg-orange-deep px-8 py-2.5 text-lg font-semibold md:px-12 md:py-3 md:text-xl transition-transform hover:scale-105 hover:bg-orange-deeper md:self-auto"
           >
-            Become a partner
+            {t.partners.become}
           </Link>
         </Reveal>
       </section>

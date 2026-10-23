@@ -4,8 +4,10 @@ import { useState } from 'react'
 import { Check, Copy, Landmark, Smartphone } from 'lucide-react'
 import { Reveal } from '@/lib/motion'
 import { BANK, GIVING_TYPES, PAYBILL, PAYBILL_NAME } from '@/data/giving'
+import { useT } from '@/i18n/LangProvider'
 
 function CopyButton({ value, label }: { value: string; label: string }) {
+  const t = useT()
   const [done, setDone] = useState(false)
   const copy = async () => {
     try {
@@ -19,11 +21,11 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   return (
     <button
       onClick={copy}
-      aria-label={`Copy ${label}`}
-      className="ml-2 inline-flex items-center gap-1 rounded-full border border-gray-300 px-2.5 py-0.5 text-xs font-medium text-gray-700 hover:border-magenta hover:text-magenta"
+      aria-label={t.giving.copyLabel(label)}
+      className="ms-2 inline-flex items-center gap-1 rounded-full border border-gray-300 px-2.5 py-0.5 text-xs font-medium text-gray-700 hover:border-magenta hover:text-magenta"
     >
       {done ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-      {done ? 'Copied' : 'Copy'}
+      {done ? t.giving.copied : t.giving.copy}
     </button>
   )
 }
@@ -40,55 +42,56 @@ const Row = ({ label, value, copy = false }: { label: string; value: string; cop
 
 // Paybill and bank transfer: work any time, with or without online payments switched on.
 export default function OtherWaysToGive({ type }: { type: string }) {
-  const chosen = GIVING_TYPES.find((t) => t.name === type) ?? GIVING_TYPES[0]
+  const t = useT()
+  const chosen = GIVING_TYPES.find((g) => g.name === type) ?? GIVING_TYPES[0]
   return (
     <section className="container-x py-10 md:py-20" aria-labelledby="other-ways-h">
       <Reveal>
-        <p className="text-lg font-medium text-magenta">Other ways to give</p>
+        <p className="text-lg font-medium text-magenta">{t.giving.kicker}</p>
         <h2 id="other-ways-h" className="mt-1 text-2xl font-medium md:text-3xl">
-          Give by M-Pesa Paybill or bank transfer
+          {t.giving.title}
         </h2>
       </Reveal>
 
       <div className="mt-6 grid gap-4 md:mt-8 md:gap-6 lg:grid-cols-2">
         <Reveal className="rounded-lg border border-gray-200 p-5 shadow-md md:p-8">
           <h3 className="flex items-center gap-2 text-xl font-semibold">
-            <Smartphone size={22} className="text-[#3aa335]" aria-hidden="true" /> M-Pesa Paybill
+            <Smartphone size={22} className="text-[#3aa335]" aria-hidden="true" /> {t.giving.paybill}
           </h3>
-          <ol className="mt-4 list-decimal space-y-1.5 pl-5 text-gray-800">
-            <li>Go to M-Pesa → <strong>Lipa na M-Pesa</strong> → <strong>Pay Bill</strong></li>
+          <ol className="mt-4 list-decimal space-y-1.5 ps-5 text-gray-800">
+            <li>{t.giving.step1[0]}<strong>{t.giving.step1[1]}</strong>{t.giving.step1[2]}<strong>{t.giving.step1[3]}</strong></li>
             <li>
-              Business number: <strong>{PAYBILL}</strong> <CopyButton value={PAYBILL} label="Paybill number" />
+              {t.giving.business} <strong>{PAYBILL}</strong> <CopyButton value={PAYBILL} label={t.giving.paybillNumber} />
             </li>
             <li>
-              Account number: the purpose of your gift, for example <strong>{chosen.account}</strong>
+              {t.giving.accountStep} <strong>{chosen.account}</strong>
             </li>
-            <li>Enter the amount and your M-Pesa PIN</li>
+            <li>{t.giving.lastStep}</li>
           </ol>
-          <p className="mt-4 text-sm font-medium text-gray-700 md:mt-5">Account numbers:</p>
+          <p className="mt-4 text-sm font-medium text-gray-700 md:mt-5">{t.giving.accounts}</p>
           <ul className="mt-2 flex flex-wrap gap-1.5 md:gap-2">
-            {GIVING_TYPES.map((t) => (
-              <li key={t.name} className="rounded-full bg-cream px-2.5 py-0.5 text-sm md:px-3 md:py-1">
-                {t.name}: <strong>{t.account}</strong>
+            {GIVING_TYPES.map((g) => (
+              <li key={g.name} className="rounded-full bg-cream px-2.5 py-0.5 text-sm md:px-3 md:py-1">
+                {t.givingTypes[g.name]}: <strong dir="ltr">{g.account}</strong>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-gray-600">Paybill name: {PAYBILL_NAME}</p>
+          <p className="mt-4 text-sm text-gray-600">{t.giving.paybillName} {PAYBILL_NAME}</p>
         </Reveal>
 
         <Reveal delay={0.1} className="rounded-lg border border-gray-200 p-5 shadow-md md:p-8">
           <h3 className="flex items-center gap-2 text-xl font-semibold">
-            <Landmark size={22} className="text-magenta" aria-hidden="true" /> Bank transfer
+            <Landmark size={22} className="text-magenta" aria-hidden="true" /> {t.giving.bank}
           </h3>
           <dl className="mt-3">
-            <Row label="Account name" value={BANK.accountName} />
-            <Row label="Account number" value={BANK.accountNumber} copy />
-            <Row label="Bank" value={BANK.bank} />
-            <Row label="Branch" value={BANK.branch} />
-            <Row label="SWIFT code (from abroad)" value={BANK.swift} copy />
+            <Row label={t.giving.accountName} value={BANK.accountName} />
+            <Row label={t.giving.accountNumber} value={BANK.accountNumber} copy />
+            <Row label={t.giving.bankName} value={BANK.bank} />
+            <Row label={t.giving.branch} value={BANK.branch} />
+            <Row label={t.giving.swift} value={BANK.swift} copy />
           </dl>
           <p className="mt-4 text-sm text-gray-600">
-            Please write the purpose of your gift (for example ZAKAT) as the payment reference.
+            {t.giving.reference}
           </p>
         </Reveal>
       </div>

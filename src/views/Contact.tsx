@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import Link from 'next/link'
+import Link from '@/components/Link'
+import { useT } from '@/i18n/LangProvider'
 import { useSearchParams } from 'next/navigation'
 import { motion, AnimatePresence } from 'motion/react'
 import { CheckCircle2 } from 'lucide-react'
@@ -34,28 +35,20 @@ const cards: { title: string; bar: string; lines: CardLine[] }[] = [
       org.officeHours && { text: org.officeHours },
     ]),
   },
-  { title: 'Office', bar: 'bg-teal', lines: textLines([org.address, org.city]) },
+  { title: 'Office', bar: 'bg-teal', lines: textLines([org.address, org.city]) }, // city translated below
   { title: 'Social', bar: 'bg-navy', lines: org.social.map((l) => ({ text: l.label, href: l.url })) },
 ].filter((c) => c.lines.length)
 
+// The English names are what the backend records; the form shows them in the visitor's language
 const subjects = ['Donations', 'Partnerships', 'Volunteering', 'Media']
-
-// Form heading for visitors who arrive from the Volunteer or Become a partner buttons
-const intros: Record<string, { title: string; text: string }> = {
-  Volunteering: {
-    title: 'Volunteer with Najdah',
-    text: "Tell us a little about yourself, where you're based and how you'd like to help. Our team will get back to you.",
-  },
-  Partnerships: {
-    title: 'Partner with Najdah',
-    text: 'Tell us about your organisation and the partnership you have in mind. Our team will get back to you.',
-  },
-}
 
 const field =
   'w-full rounded border border-gray-400 bg-gray-100 px-3 py-3 text-lg placeholder:text-gray-600 focus:border-magenta focus:bg-white focus:outline-none focus:ring-2 focus:ring-magenta/20'
 
 export default function Contact() {
+  const t = useT()
+  // Form heading for visitors who arrive from the Volunteer or Become a partner buttons
+  const intros = t.contact.intros
   const [sent, setSent] = useState(false)
   const params = useSearchParams()
   const subjectParam = params.get('subject') ?? ''
@@ -89,7 +82,7 @@ export default function Contact() {
             animate={{ opacity: 1, y: 0 }}
             className="text-xl text-amber uppercase"
           >
-            Contact
+            {t.contact.kicker}
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -97,7 +90,7 @@ export default function Contact() {
             transition={{ delay: 0.1 }}
             className="mt-4 text-3xl font-bold text-white md:mt-8 md:text-4xl"
           >
-            We'd love to hear from you
+            {t.contact.title}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -105,8 +98,7 @@ export default function Contact() {
             transition={{ delay: 0.2 }}
             className="mt-4 max-w-sm leading-relaxed text-white md:mt-6 md:leading-loose"
           >
-            Questions about donating, partnering or volunteering or a community that needs Najdah?
-            Reach out.
+            {t.contact.intro}
           </motion.p>
         </div>
       </section>
@@ -125,10 +117,10 @@ export default function Contact() {
                 className="flex min-h-[420px] flex-col items-center justify-center text-center"
               >
                 <CheckCircle2 size={56} className="text-teal" />
-                <h2 className="mt-4 text-2xl font-semibold">Message sent</h2>
-                <p className="mt-2 text-gray-600">Thank you — our team will get back to you soon.</p>
+                <h2 className="mt-4 text-2xl font-semibold">{t.contact.sentTitle}</h2>
+                <p className="mt-2 text-gray-600">{t.contact.sentText}</p>
                 <button onClick={() => setSent(false)} className="mt-6 font-medium text-magenta underline">
-                  Send another message
+                  {t.contact.sendAnother}
                 </button>
               </motion.div>
             ) : (
@@ -139,22 +131,24 @@ export default function Contact() {
                 className="space-y-5"
               >
                 <div className="mb-7">
-                  <h2 className="text-2xl font-semibold">{intros[presetSubject]?.title ?? 'Send us a message'}</h2>
+                  <h2 className="text-2xl font-semibold">{intros[presetSubject]?.title ?? t.contact.formTitle}</h2>
                   {intros[presetSubject] && <p className="mt-2 text-gray-700">{intros[presetSubject].text}</p>}
                 </div>
                 <div className="grid gap-5 sm:grid-cols-[1.15fr_0.9fr] sm:gap-7">
-                  <input name="name" required maxLength={120} autoComplete="name" placeholder="Full name" aria-label="Full name" className={field} />
-                  <input name="email" required type="email" autoComplete="email" placeholder="Email address" aria-label="Email address" className={field} />
+                  <input name="name" required maxLength={120} autoComplete="name" placeholder={t.contact.name} aria-label={t.contact.name} className={field} />
+                  <input name="email" required type="email" autoComplete="email" placeholder={t.contact.email} aria-label={t.contact.email} className={field} />
                 </div>
-                <select name="subject" required key={presetSubject} defaultValue={presetSubject} aria-label="Subject" className={`${field} text-gray-600 valid:text-ink`}>
+                <select name="subject" required key={presetSubject} defaultValue={presetSubject} aria-label={t.contact.subject} className={`${field} text-gray-600 valid:text-ink`}>
                   <option value="" disabled>
-                    Subject — Donations · Partnerships · Volunteering · Media
+                    {t.contact.subjectPrompt}
                   </option>
                   {subjects.map((s) => (
-                    <option key={s}>{s}</option>
+                    <option key={s} value={s}>
+                      {t.contact.subjects[s]}
+                    </option>
                   ))}
                 </select>
-                <textarea name="message" required maxLength={5000} rows={7} placeholder="Your message" aria-label="Your message" className={field} />
+                <textarea name="message" required maxLength={5000} rows={7} placeholder={t.contact.message} aria-label={t.contact.message} className={field} />
                 {/* honeypot: hidden from people, bots fill it in */}
                 <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 {error && (
@@ -167,12 +161,12 @@ export default function Contact() {
                   disabled={sending}
                   className="rounded bg-orange-deep px-6 py-2.5 text-base font-medium text-white transition-colors hover:bg-orange-deeper disabled:opacity-60"
                 >
-                  {sending ? 'Sending…' : 'Send message'}
+                  {sending ? t.contact.sending : t.contact.send}
                 </button>
                 <p className="text-sm text-gray-600">
-                  We use your name and email only to reply to your message. See our{' '}
+                  {t.contact.privacy}{' '}
                   <Link href="/privacy" className="text-magenta underline">
-                    Privacy policy
+                    {t.common.privacyPolicy}
                   </Link>
                   .
                 </p>
@@ -188,7 +182,7 @@ export default function Contact() {
                 <div className="h-full overflow-hidden rounded border border-gray-300 shadow-md transition-transform hover:-translate-y-1">
                   <div className={`h-4 ${c.bar}`} />
                   <div className="px-4 pt-4 pb-6">
-                    <h3 className="text-lg font-medium">{c.title}</h3>
+                    <h3 className="text-lg font-medium">{t.contact.cards[c.title]}</h3>
                     <div className="mt-3 space-y-0.5 text-sm text-gray-800">
                       {c.lines.map((l) =>
                         l.href ? (
@@ -196,7 +190,7 @@ export default function Contact() {
                             {l.text}
                           </a>
                         ) : (
-                          <p key={l.text}>{l.text}</p>
+                          <p key={l.text}>{l.text === org.city ? t.footer.city : l.text}</p>
                         ),
                       )}
                     </div>
@@ -207,7 +201,7 @@ export default function Contact() {
           </div>
           <Reveal delay={0.2} className="mt-6 h-56 overflow-hidden sm:mt-7 sm:h-72 sm:w-2/3">
             <OfficeMap
-              places={[{ ...headquarters, role: 'Head office' }]}
+              places={[{ ...headquarters, label: t.places[headquarters.name], role: t.placeRoles.headOffice }]}
               center={headquarters.coords}
               zoom={12}
               className="h-full w-full"
@@ -223,7 +217,7 @@ export default function Contact() {
           {claims.contactStats.items.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.1} className="text-center">
               <CountUp value={s.value} className="text-3xl font-bold text-amber-deep md:text-4xl" />
-              <p className="mt-1 text-sm text-ink uppercase md:text-base">{s.label}</p>
+              <p className="mt-1 text-sm text-ink uppercase md:text-base">{t.contact.stats[i]}</p>
             </Reveal>
           ))}
         </div>

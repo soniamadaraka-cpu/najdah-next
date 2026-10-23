@@ -60,12 +60,12 @@ export default function OfficeMap({ places, active = null, onSelect, className =
           key={p.name}
           position={p.coords}
           icon={pin(p.name === active)}
-          title={`${p.name}: ${p.role ?? 'Field office'}`}
-          alt={p.name}
+          title={`${p.label ?? p.name}: ${p.role ?? 'Field office'}`}
+          alt={p.label ?? p.name}
           eventHandlers={{ click: () => onSelect?.(p.name) }}
         >
           <Popup>
-            <strong>{p.name}</strong>
+            <strong>{p.label ?? p.name}</strong>
             <br />
             {p.role ?? 'Field office'}
           </Popup>

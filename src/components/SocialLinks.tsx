@@ -1,3 +1,6 @@
+'use client'
+
+import { useT } from '@/i18n/LangProvider'
 import { siFacebook, siInstagram, siWhatsapp, siX, type SimpleIcon } from 'simple-icons'
 import { org } from '@/data/org'
 
@@ -5,9 +8,10 @@ const ICONS: Record<string, SimpleIcon> = { Facebook: siFacebook, X: siX, Instag
 
 // Najdah's social media accounts as round icon links (labels in data/org.js)
 export default function SocialLinks({ className = '', size = 16 }) {
+  const t = useT()
   if (!org.social.length) return null
   return (
-    <ul aria-label="Najdah on social media" className={`flex items-center gap-2 ${className}`}>
+    <ul aria-label={t.social.list} className={`flex items-center gap-2 ${className}`}>
       {org.social.map((l) => {
         const icon = ICONS[l.label]
         return (
@@ -16,7 +20,7 @@ export default function SocialLinks({ className = '', size = 16 }) {
               href={l.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Najdah on ${l.label} (opens in a new tab)`}
+              aria-label={t.social.on(l.label)}
               className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-amber hover:text-ink"
             >
               {icon ? (

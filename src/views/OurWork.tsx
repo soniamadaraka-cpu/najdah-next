@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useState, type CSSProperties } from 'react'
-import Link from 'next/link'
+import Link from '@/components/Link'
+import { useT } from '@/i18n/LangProvider'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Plus } from 'lucide-react'
 import { Reveal } from '@/lib/motion'
@@ -20,21 +21,23 @@ const HEIGHT = 0.865 // section height relative to its width
 const AUTOPLAY_MS = 4500
 
 function ThemeCard({ theme, className = '', style }: { theme: Theme; className?: string; style?: CSSProperties }) {
+  const t = useT()
+  const words = t.themes[theme.slug]
   return (
     <Link
       href={themePath(theme.slug)}
       style={style}
       className={`group flex flex-col items-center justify-end bg-amber-deep px-[0.6vw] pb-[2.6vw] text-center text-white shadow-md transition-colors hover:bg-orange-deep ${className}`}
     >
-      <h3 className="text-[clamp(14px,1.45vw,26px)] leading-tight font-bold">{theme.title}</h3>
+      <h3 className="text-[clamp(14px,1.45vw,26px)] leading-tight font-bold">{words.title}</h3>
       <p className="mt-[1.4vw] text-[clamp(12px,0.95vw,17px)] leading-relaxed text-white/90">
-        {theme.text}
+        {words.text}
       </p>
       <span className="mt-[1.6vw] flex items-center gap-1.5 text-[clamp(11px,0.85vw,16px)]">
         <span className="flex h-[1.2em] w-[1.2em] items-center justify-center rounded-full bg-white text-amber-deep">
           <Plus size="0.9em" strokeWidth={3} aria-hidden="true" />
         </span>
-        <span className="border-b border-white/80">Read more</span>
+        <span className="border-b border-white/80">{t.common.readMore}</span>
       </span>
     </Link>
   )
@@ -47,6 +50,7 @@ function ThemesArch() {
   const [paused, setPaused] = useState(false) // mouse over / keyboard focus inside
   const [stopped, setStopped] = useState(false) // pause button
   const reduce = useReducedMotion()
+  const t = useT()
 
   const step = (d: number) => {
     setDir(d)
@@ -70,12 +74,12 @@ function ThemesArch() {
         onFocus={() => setPaused(true)}
         onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setPaused(false)}
         aria-roledescription="carousel"
-        aria-label="Our eight themes"
+        aria-label={t.work.carousel}
       >
         {!reduce && (
           <button
             onClick={() => setStopped((v) => !v)}
-            aria-label={stopped ? 'Start moving the themes' : 'Stop moving the themes'}
+            aria-label={stopped ? t.work.start : t.work.stop}
             className="absolute right-[3%] bottom-[2%] z-20 flex h-8 w-8 items-center justify-center rounded-full bg-amber-deep text-white transition-colors hover:bg-orange-deep"
           >
             {stopped ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
@@ -84,14 +88,14 @@ function ThemesArch() {
         {/* pillars at the edges double as previous / next buttons */}
         <button
           onClick={() => step(-1)}
-          aria-label="Previous theme"
+          aria-label={t.work.prev}
           className="group absolute top-0 left-[-10%] z-10 flex h-[48%] w-[12.5%] items-end justify-end rounded-b-full bg-amber-deep pr-[0.6vw] pb-[3vw] text-white transition-colors hover:bg-orange-deep"
         >
           <ChevronLeft aria-hidden="true" className="h-[1.8vw] w-[1.8vw] transition-transform group-hover:-translate-x-1" />
         </button>
         <button
           onClick={() => step(1)}
-          aria-label="Next theme"
+          aria-label={t.work.next}
           className="group absolute top-0 right-[-10%] z-10 flex h-[48%] w-[12.5%] items-end justify-start rounded-b-full bg-amber-deep pb-[3vw] pl-[0.6vw] text-white transition-colors hover:bg-orange-deep"
         >
           <ChevronRight aria-hidden="true" className="h-[1.8vw] w-[1.8vw] transition-transform group-hover:translate-x-1" />
@@ -137,10 +141,10 @@ function ThemesArch() {
 
         {/* every theme as a plain list for screen readers (the pillars show six at a time) */}
         <ul className="sr-only">
-          {themes.map((t) => (
-            <li key={t.slug}>
-              <Link href={themePath(t.slug)} tabIndex={-1}>
-                {t.title}
+          {themes.map((th) => (
+            <li key={th.slug}>
+              <Link href={themePath(th.slug)} tabIndex={-1}>
+                {t.themes[th.slug].title}
               </Link>
             </li>
           ))}
@@ -158,13 +162,12 @@ function ThemesArch() {
           <div className="absolute inset-0 bg-black/45" />
           <div className="absolute inset-x-0 bottom-[20%] mx-auto max-w-[48%] text-center text-white">
             <h1 className="text-[clamp(26px,3.1vw,56px)] leading-[1.1] font-extrabold">
-              Eight themes.
+              {t.work.title1}
               <br />
-              One mission.
+              {t.work.title2}
             </h1>
             <p className="mt-[1.6vw] text-[clamp(12px,1.05vw,20px)] leading-relaxed">
-              NORD's programming addresses the full arc of need — from urgent humanitarian response
-              to long-term, community-owned development. Each programme below opens as its own page.
+              {t.work.intro} {t.work.introWide}
             </p>
           </div>
         </motion.div>
@@ -177,21 +180,18 @@ function ThemesArch() {
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative px-6 text-center text-white">
             <h1 className="text-2xl leading-tight font-extrabold">
-              Eight themes.
+              {t.work.title1}
               <br />
-              One mission.
+              {t.work.title2}
             </h1>
-            <p className="mt-4 text-sm leading-relaxed">
-              NORD's programming addresses the full arc of need — from urgent humanitarian response
-              to long-term, community-owned development.
-            </p>
+            <p className="mt-4 text-sm leading-relaxed">{t.work.intro}</p>
           </div>
         </div>
         {/* Phones: a gentle curve at the bottom instead of the full arch, so the text has room */}
         <div className="grid grid-cols-2 gap-3 px-4 pt-6">
-          {themes.map((t) => (
-            <Reveal key={t.title} className="h-full">
-              <ThemeCard theme={t} className="h-full min-h-40 rounded-t-2xl rounded-b-[2.5rem] px-3 pt-5 pb-6" />
+          {themes.map((th) => (
+            <Reveal key={th.slug} className="h-full">
+              <ThemeCard theme={th} className="h-full min-h-40 rounded-t-2xl rounded-b-[2.5rem] px-3 pt-5 pb-6" />
             </Reveal>
           ))}
         </div>
@@ -201,9 +201,15 @@ function ThemesArch() {
 }
 
 export default function OurWork() {
+  const t = useT()
   // null = show every office; otherwise the name of the office to zoom to
   const [active, setActive] = useState<string | null>(null)
-  const places = [headquarters, ...fieldOffices, ...otherLocations]
+  // map labels in the visitor's language (the English name stays the key)
+  const places = [
+    { ...headquarters, label: t.places[headquarters.name], role: t.placeRoles.hq },
+    ...fieldOffices.map((o) => ({ ...o, label: t.places[o.name], role: t.work.fieldOffice })),
+    ...otherLocations.map((o) => ({ ...o, label: t.places[o.name], role: t.placeRoles.somalia })),
+  ]
 
   const focus = (name: string | null) => {
     setActive(name)
@@ -219,29 +225,26 @@ export default function OurWork() {
       {/* From Nairobi into the ASAL regions */}
       <section className="container-x py-10 md:py-20 lg:px-24">
         <Reveal>
-          <h2 className="text-2xl font-medium md:text-3xl">From Nairobi into the ASAL regions</h2>
+          <h2 className="text-2xl font-medium md:text-3xl">{t.work.regionsTitle}</h2>
           <p className="mt-4 max-w-3xl text-gray-800 md:mt-6">
-            Headquartered in Nairobi, NORD's operational reach extends across more than 20 counties
-            in Kenya, with a strategic and sustained focus on the country's hardest-to-reach and
-            most climate-vulnerable ASAL regions. We maintain dedicated operational field offices
-            in Wajir, Garissa, Tana River, Mandera, Isiolo, Lamu and Marsabit counties.
+            {t.work.regionsText}
           </p>
         </Reveal>
 
         <Reveal
           delay={0.1}
-          className="mt-8 flex max-w-xl flex-col gap-4 rounded-br-[50px] bg-amber-deep px-5 py-5 text-white sm:flex-row sm:items-center sm:gap-8"
+          className="mt-8 flex max-w-xl flex-col gap-4 rounded-ee-[50px] bg-amber-deep px-5 py-5 text-white sm:flex-row sm:items-center sm:gap-8"
         >
           <div>
-            <p className="text-2xl font-medium">Nairobi</p>
-            <p className="text-sm">Headquarters</p>
+            <p className="text-2xl font-medium">{t.places.Nairobi}</p>
+            <p className="text-sm">{t.work.headquarters}</p>
           </div>
           <button
             onClick={() => focus(active === null ? 'Nairobi' : null)}
             className="group flex items-center gap-4 self-start bg-black/15 px-5 py-2 text-sm transition-colors hover:bg-black/25 sm:self-auto"
           >
-            {active === null ? 'View ground operations' : 'Show all offices'}
-            <ArrowRight size={22} strokeWidth={1.5} className="transition-transform group-hover:translate-x-1" />
+            {active === null ? t.work.viewOperations : t.work.showAll}
+            <ArrowRight size={22} strokeWidth={1.5} className="transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
           </button>
         </Reveal>
 
@@ -265,9 +268,9 @@ export default function OurWork() {
                       <span className={`h-6 w-6 rounded-full ${on ? 'bg-amber' : 'bg-magenta'}`} />
                     </span>
                     <span className={`mt-3 text-sm font-semibold ${on ? 'text-magenta' : ''}`}>
-                      {o.name}
+                      {t.places[o.name]}
                     </span>
-                    <span className="mt-3 text-sm text-gray-700">Field office</span>
+                    <span className="mt-3 text-sm text-gray-700">{t.work.fieldOffice}</span>
                   </button>
                 </Reveal>
               )

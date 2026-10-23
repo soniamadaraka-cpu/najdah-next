@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import Link from 'next/link'
+import Link from '@/components/Link'
+import { useLang, useLocalize, useT } from '@/i18n/LangProvider'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { motion } from 'motion/react'
 import { CheckCircle2, CreditCard, Loader2, Lock, Smartphone, XCircle, type LucideIcon } from 'lucide-react'
@@ -42,6 +43,9 @@ function Result({ icon: Icon, tone, title, children }: ResultProps) {
 }
 
 export default function Donate() {
+  const t = useT()
+  const lang = useLang()
+  const localize = useLocalize()
   const params = useSearchParams()
   const router = useRouter()
   const [options, setOptions] = useState<Options | null>(null) // what the server has switched on
@@ -106,14 +110,14 @@ export default function Donate() {
           return setPhase('paid')
         }
         if (status === 'failed') {
-          setError(note || 'The payment was not completed.')
+          setError(note || t.donate.notCompleted)
           return setPhase('failed')
         }
       } catch {
         // network blip: keep waiting
       }
       if (tries + 1 >= POLL_LIMIT) {
-        setError("We didn't get a confirmation yet. If you completed the payment, it will still be recorded.")
+        setError(t.donate.noConfirmation)
         return setPhase('failed')
       }
       poll(id, tries + 1)
@@ -140,7 +144,7 @@ export default function Donate() {
       } else {
         const { url } = await api<{ url: string }>('/donations/card', {
           method: 'POST',
-          body: { type, amount: finalAmount, email: form.email, name: form.name },
+          body: { type, amount: finalAmount, email: form.email, name: form.name, lang },
         })
         window.location.assign(url)
       }
@@ -155,79 +159,80 @@ export default function Donate() {
     setPhase('form')
     setError('')
     setGift(null)
-    router.replace('/donate', { scroll: false })
+    router.replace(localize('/donate'), { scroll: false })
   }
 
   const nothingOn = options && !options.mpesa && !options.card
+  const phoneText = t.donate.phoneText(finalAmount.toLocaleString(), t.givingTypes[type])
 
   let body
   if (phase === 'checking') {
     body = (
-      <Result icon={CreditCard} tone="text-magenta animate-pulse" title="Confirming your payment">
+      <Result icon={CreditCard} tone="text-magenta animate-pulse" title={t.donate.confirming}>
         <span className="flex items-center justify-center gap-2 text-sm text-gray-500">
-          <Loader2 size={16} className="animate-spin" /> Checking with Pesapal…
+          <Loader2 size={16} className="animate-spin" /> {t.donate.checking}
         </span>
       </Result>
     )
   } else if (returned === 'cancelled') {
     body = (
-      <Result icon={XCircle} tone="text-gray-400" title="Payment cancelled">
-        No money was taken. You can try again whenever you're ready.
+      <Result icon={XCircle} tone="text-gray-400" title={t.donate.cancelledTitle}>
+        {t.donate.cancelledText}
         <button onClick={reset} className="mt-6 block w-full font-medium text-magenta underline">
-          Back to donation form
+          {t.donate.backToForm}
         </button>
       </Result>
     )
   } else if (phase === 'waiting') {
     body = (
-      <Result icon={Smartphone} tone="text-magenta animate-pulse" title="Check your phone">
-        We've sent an M-Pesa prompt for{' '}
-        <strong>
-          KES {finalAmount.toLocaleString()}
-        </strong>
-        . Enter your M-Pesa PIN to complete your {type} donation.
+      <Result icon={Smartphone} tone="text-magenta animate-pulse" title={t.donate.phoneTitle}>
+        {phoneText[0]}
+        <strong dir="ltr">{phoneText[1]}</strong>
+        {phoneText[2]}
         <span className="mt-5 flex items-center justify-center gap-2 text-sm text-gray-500">
-          <Loader2 size={16} className="animate-spin" /> Waiting for confirmation…
+          <Loader2 size={16} className="animate-spin" /> {t.donate.waiting}
         </span>
         <button onClick={reset} className="mt-6 text-sm text-gray-500 underline">
-          Cancel
+          {t.donate.cancel}
         </button>
       </Result>
     )
   } else if (phase === 'paid') {
     body = (
-      <Result icon={CheckCircle2} tone="text-teal" title="Thank you — payment received">
-        Your {gift?.type ?? type} of {gift?.currency ?? currency}{' '}
-        {(gift?.amount ?? finalAmount).toLocaleString()} has been received. May it be accepted from you.
+      <Result icon={CheckCircle2} tone="text-teal" title={t.donate.paidTitle}>
+        {t.donate.paidText(
+          t.givingTypes[gift?.type ?? type],
+          `${gift?.currency ?? currency} ${(gift?.amount ?? finalAmount).toLocaleString()}`,
+        )}
         <button onClick={reset} className="mt-6 block w-full font-medium text-magenta underline">
-          Make another donation
+          {t.donate.another}
         </button>
       </Result>
     )
   } else if (phase === 'failed') {
     body = (
-      <Result icon={XCircle} tone="text-red-500" title="Payment not completed">
+      <Result icon={XCircle} tone="text-red-500" title={t.donate.failedTitle}>
         {error}
         <button onClick={reset} className="mt-6 block w-full font-medium text-magenta underline">
-          Try again
+          {t.donate.tryAgain}
         </button>
       </Result>
     )
   } else if (nothingOn) {
     body = (
-      <Result icon={Lock} tone="text-magenta" title="Give by M-Pesa Paybill">
+      <Result icon={Lock} tone="text-magenta" title={t.donate.paybillTitle}>
         <span className="block text-3xl font-bold text-ink">{PAYBILL}</span>
         <span className="mt-1 block">
-          Account: <strong className="text-ink">{accountFor(type)}</strong> ({type})
+          {t.donate.account}: <strong className="text-ink">{accountFor(type)}</strong> ({t.givingTypes[type]})
         </span>
         <span className="mt-3 block text-sm">
-          Online payments are coming soon. Bank details and all account numbers are below.
+          {t.donate.comingSoon}
         </span>
         <a
           href="#other-ways-h"
           className="mt-6 inline-block rounded-full bg-orange-deep px-8 py-3 font-medium text-white hover:bg-orange-deeper"
         >
-          See all ways to give
+          {t.donate.seeAll}
         </a>
       </Result>
     )
@@ -236,22 +241,22 @@ export default function Donate() {
       <form onSubmit={submit} className="space-y-4 p-5 md:space-y-5 md:p-8">
         {/* Donation type */}
         <div className="grid grid-cols-2 gap-1 rounded-xl bg-gray-100 p-1 sm:grid-cols-3">
-          {TYPES.map((t) => (
+          {TYPES.map((g) => (
             <button
               type="button"
-              key={t}
-              onClick={() => setType(t)}
-              aria-pressed={type === t}
+              key={g}
+              onClick={() => setType(g)}
+              aria-pressed={type === g}
               className="relative rounded-lg py-2.5 text-sm font-semibold"
             >
-              {type === t && (
+              {type === g && (
                 <motion.span
                   layoutId="donate-type"
                   className="absolute inset-0 rounded-lg bg-magenta"
                   transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                 />
               )}
-              <span className={`relative ${type === t ? 'text-white' : 'text-ink'}`}>{t}</span>
+              <span className={`relative ${type === g ? 'text-white' : 'text-ink'}`}>{t.givingTypes[g]}</span>
             </button>
           ))}
         </div>
@@ -259,8 +264,8 @@ export default function Donate() {
         {/* Payment method */}
         <div className="grid grid-cols-2 gap-3">
           {[
-            { id: 'mpesa' as Method, label: 'M-Pesa', icon: Smartphone, on: options?.mpesa },
-            { id: 'card' as Method, label: 'Card', icon: CreditCard, on: Boolean(options?.card) },
+            { id: 'mpesa' as Method, label: t.donate.mpesa, icon: Smartphone, on: options?.mpesa },
+            { id: 'card' as Method, label: t.donate.card, icon: CreditCard, on: Boolean(options?.card) },
           ].map(({ id, label, icon: Icon, on }) => (
             <button
               type="button"
@@ -273,7 +278,7 @@ export default function Donate() {
               }`}
             >
               <Icon size={18} /> {label}
-              {!on && <span className="text-xs font-normal">(soon)</span>}
+              {!on && <span className="text-xs font-normal">{t.donate.soon}</span>}
             </button>
           ))}
         </div>
@@ -300,29 +305,29 @@ export default function Donate() {
           ))}
         </div>
         <div className="relative">
-          <span className="absolute top-1/2 left-4 -translate-y-1/2 text-sm font-semibold text-gray-500">
+          <span className="absolute start-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-gray-500">
             {currency}
           </span>
           <input
             inputMode="numeric"
             value={custom}
             onChange={(e) => setCustom(e.target.value.replace(/\D/g, '').slice(0, 6))}
-            placeholder="Another amount"
-            aria-label={`Another amount in ${currency}`}
-            className={`${field} pl-14`}
+            placeholder={t.donate.otherAmount}
+            aria-label={t.donate.otherAmountIn(currency)}
+            className={`${field} ps-14`}
           />
         </div>
 
         {/* Donor details */}
-        <input name="name" maxLength={120} autoComplete="name" placeholder="Your name (optional)" aria-label="Your name" className={field} />
+        <input name="name" maxLength={120} autoComplete="name" placeholder={t.donate.name} aria-label={t.donate.nameLabel} className={field} />
         {method === 'mpesa' ? (
           <input
             name="phone"
             required
             inputMode="tel"
             autoComplete="tel"
-            placeholder="M-Pesa phone number, e.g. 0712 345 678"
-            aria-label="M-Pesa phone number"
+            placeholder={t.donate.phone}
+            aria-label={t.donate.phoneLabel}
             className={field}
           />
         ) : (
@@ -331,8 +336,8 @@ export default function Donate() {
             type="email"
             required
             autoComplete="email"
-            placeholder="Email for your receipt"
-            aria-label="Email"
+            placeholder={t.donate.email}
+            aria-label={t.donate.emailLabel}
             className={field}
           />
         )}
@@ -349,25 +354,22 @@ export default function Donate() {
           className="flex w-full items-center justify-center gap-2 rounded-full bg-orange-deep py-3.5 text-lg font-semibold text-white transition-colors hover:bg-orange-deeper disabled:opacity-60"
         >
           {phase === 'sending' ? (
-            <Loader2 size={20} className="animate-spin" aria-label="Sending" />
+            <Loader2 size={20} className="animate-spin" aria-label={t.donate.sendingLabel} />
           ) : (
             <>
-              Donate {currency} {finalAmount ? finalAmount.toLocaleString() : ''}
+              {t.common.donate} {currency} {finalAmount ? finalAmount.toLocaleString() : ''}
             </>
           )}
         </button>
         <p className="flex items-center justify-center gap-1.5 text-xs text-gray-500">
           <Lock size={12} />
-          {method === 'mpesa'
-            ? 'You will confirm with your M-Pesa PIN on your phone'
-            : 'You will pay on Pesapal’s secure payment page'}
+          {method === 'mpesa' ? t.donate.mpesaNote : t.donate.cardNote}
         </p>
         <p className="text-center text-xs text-gray-600">
-          By donating you agree to our{' '}
-          <Link href="/terms" className="underline hover:text-magenta">Terms</Link> and{' '}
-          <Link href="/refunds" className="underline hover:text-magenta">Donation &amp; refund policy</Link>. We use your
-          details only to process your gift. See our{' '}
-          <Link href="/privacy" className="underline hover:text-magenta">Privacy policy</Link>.
+          {t.donate.agree1}{' '}
+          <Link href="/terms" className="underline hover:text-magenta">{t.donate.terms}</Link> {t.donate.and}{' '}
+          <Link href="/refunds" className="underline hover:text-magenta">{t.donate.refunds}</Link>{t.donate.agree2}{' '}
+          <Link href="/privacy" className="underline hover:text-magenta">{t.common.privacyPolicy}</Link>.
         </p>
       </form>
     )
@@ -377,26 +379,25 @@ export default function Donate() {
     <div>
       <section className="relative overflow-hidden">
         <HeroSlideshow photos={images.homeHero} showDots={false} />
-        <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/60 to-black/40" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/60 to-black/40 rtl:bg-linear-to-l" />
         <div className="container-x relative grid items-center gap-6 py-8 md:gap-10 md:py-20 lg:grid-cols-[1fr_minmax(0,520px)]">
           <Reveal>
-            <p className="text-amber uppercase md:text-xl">Donate</p>
+            <p className="text-amber uppercase md:text-xl">{t.donate.kicker}</p>
             <h1 className="mt-3 text-3xl leading-tight font-bold text-white md:mt-6 md:text-4xl">
-              Your gift reaches families
+              {t.donate.title1}
               <br />
-              when it matters most
+              {t.donate.title2}
             </h1>
             <p className="mt-4 max-w-md leading-relaxed text-white/90 md:mt-6">
-              Give your Sadaqah, Zakat or Qurbani through Najdah — for emergency relief, clean water,
-              education and livelihoods across Kenya and the Horn of Africa.
+              {t.donate.intro}
             </p>
           </Reveal>
 
           <Reveal delay={0.15} className="overflow-hidden rounded-3xl bg-white shadow-2xl">
             <div className="flex items-center justify-between bg-magenta px-6 py-4">
-              <span className="text-lg font-semibold text-white">Make a donation</span>
+              <span className="text-lg font-semibold text-white">{t.common.makeDonation}</span>
               <span className="flex items-center gap-1.5 font-semibold text-amber-soft">
-                <Lock size={14} /> Secure
+                <Lock size={14} /> {t.common.secure}
               </span>
             </div>
 
@@ -405,7 +406,7 @@ export default function Donate() {
                   body
                 ) : (
                   <div className="flex min-h-95 items-center justify-center">
-                    <Loader2 className="animate-spin text-magenta" aria-label="Loading" />
+                    <Loader2 className="animate-spin text-magenta" aria-label={t.donate.loading} />
                   </div>
                 )}
               </div>

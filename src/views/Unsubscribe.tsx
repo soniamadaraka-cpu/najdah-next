@@ -2,8 +2,10 @@
 
 import { useState, type FormEvent } from 'react'
 import { api } from '@/lib/api'
+import { useT } from '@/i18n/LangProvider'
 
 export default function Unsubscribe() {
+  const t = useT()
   const [state, setState] = useState('idle') // idle | sending | done
   const [error, setError] = useState('')
 
@@ -22,15 +24,15 @@ export default function Unsubscribe() {
 
   return (
     <section className="container-x max-w-xl py-16 md:py-24">
-      <h1 className="text-3xl font-bold">Unsubscribe from updates</h1>
+      <h1 className="text-3xl font-bold">{t.unsubscribe.title}</h1>
       {state === 'done' ? (
         <p role="status" className="mt-6 rounded bg-teal/10 px-5 py-4 text-lg text-ink">
-          Done. That email address will not receive any more updates from us.
+          {t.unsubscribe.done}
         </p>
       ) : (
         <form onSubmit={submit} className="mt-6 space-y-4">
           <label htmlFor="unsub-email" className="block font-medium">
-            Email address
+            {t.unsubscribe.email}
           </label>
           <input
             id="unsub-email"
@@ -50,7 +52,7 @@ export default function Unsubscribe() {
             disabled={state === 'sending'}
             className="rounded-full bg-orange-deep px-8 py-3 font-medium text-white transition-colors hover:bg-orange-deeper disabled:opacity-60"
           >
-            {state === 'sending' ? 'Unsubscribing…' : 'Unsubscribe'}
+            {state === 'sending' ? t.unsubscribe.sending : t.unsubscribe.button}
           </button>
         </form>
       )}
