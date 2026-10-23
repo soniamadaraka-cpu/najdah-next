@@ -70,12 +70,11 @@ export default function Header() {
     <header
       className={`sticky top-0 z-50 bg-white transition-shadow ${scrolled ? 'shadow-md' : 'border-b border-gray-200'}`}
     >
-      {/* Top bar: email and social media. Hidden on phones to keep the sticky header short;
-          both are in the footer too. */}
-      <div className="on-dark hidden bg-magenta-dark text-sm text-white md:block">
-        <div className="container-x flex h-10 items-center justify-between gap-4">
-          <a href={`mailto:${org.email}`} className="flex items-center gap-2 text-white/90 hover:text-amber">
-            <Mail size={15} aria-hidden="true" />
+      {/* Top bar: email and social media (a little smaller on phones) */}
+      <div className="on-dark bg-magenta-dark text-xs text-white sm:text-sm">
+        <div className="container-x flex h-9 items-center justify-between gap-3 sm:h-10 sm:gap-4">
+          <a href={`mailto:${org.email}`} className="flex items-center gap-1.5 text-white/90 hover:text-amber sm:gap-2">
+            <Mail size={14} aria-hidden="true" />
             {org.email}
           </a>
           <SocialLinks />

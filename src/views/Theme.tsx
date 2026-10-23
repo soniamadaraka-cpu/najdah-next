@@ -118,7 +118,7 @@ export default function Theme({ slug }: { slug: string }) {
             <Reveal key={th.slug} delay={i * 0.05}>
               <Link
                 href={themePath(th.slug)}
-                className="group flex h-44 flex-col items-center justify-end rounded-b-full bg-amber-deep px-3 pb-8 text-center text-white shadow-md transition-all hover:-translate-y-1 hover:bg-orange-deep"
+                className="group flex h-36 flex-col items-center justify-end rounded-b-full sm:h-44 bg-amber-deep px-3 pb-8 text-center text-white shadow-md transition-all hover:-translate-y-1 hover:bg-orange-deep"
               >
                 <span className="text-sm leading-tight font-bold">{t.themes[th.slug].title}</span>
                 <span className="mt-3 flex h-5 w-5 items-center justify-center rounded-full bg-white text-amber-deep transition-transform group-hover:rotate-90">

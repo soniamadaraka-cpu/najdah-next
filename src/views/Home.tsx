@@ -230,7 +230,7 @@ export default function Home() {
               <Link
                 data-tilt
                 href={w.to}
-                className="group relative flex h-56 flex-col overflow-hidden rounded-sm p-5 pt-8 text-white shadow-lg sm:h-[440px] sm:p-6 sm:pt-20"
+                className="group relative flex h-48 flex-col overflow-hidden rounded-sm p-5 pt-6 text-white shadow-lg sm:h-[440px] sm:p-6 sm:pt-20"
               >
                 <img
                   src={w.image}
@@ -315,7 +315,7 @@ export default function Home() {
                     href={newsPath(p.slug)}
                     className="group block h-full overflow-hidden border border-gray-200 bg-white shadow-md transition-shadow hover:shadow-lg"
                   >
-                    <div className="h-44 overflow-hidden">
+                    <div className="h-36 overflow-hidden sm:h-44">
                       <img
                         src={p.image}
                         alt=""

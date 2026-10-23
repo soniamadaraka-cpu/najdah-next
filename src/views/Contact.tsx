@@ -199,7 +199,7 @@ export default function Contact() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.2} className="mt-6 h-56 overflow-hidden sm:mt-7 sm:h-72 sm:w-2/3">
+          <Reveal delay={0.2} className="mt-6 h-48 overflow-hidden sm:mt-7 sm:h-72 sm:w-2/3">
             <OfficeMap
               places={[{ ...headquarters, label: t.places[headquarters.name], role: t.placeRoles.headOffice }]}
               center={headquarters.coords}

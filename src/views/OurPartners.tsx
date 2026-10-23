@@ -19,7 +19,7 @@ export default function OurPartners() {
     <div>
       {/* Hero */}
       <section className="grid bg-[#521634] lg:grid-cols-[1fr_1fr]">
-        <div className="relative h-56 overflow-hidden sm:h-96 lg:h-auto">
+        <div className="relative h-44 overflow-hidden sm:h-96 lg:h-auto">
           <HeroSlideshow photos={images.partnersHero} />
         </div>
         <div className="bg-white lg:bg-transparent">

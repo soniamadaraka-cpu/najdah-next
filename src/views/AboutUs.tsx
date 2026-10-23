@@ -74,7 +74,7 @@ export default function AboutUs() {
               src={images.aboutVideo}
               alt={altFor(images.aboutVideo)}
               loading="lazy"
-              className="aspect-4/3 w-full object-cover"
+              className="aspect-video w-full object-cover sm:aspect-4/3"
             />
           </Reveal>
           <Reveal delay={0.15} className="space-y-4 md:space-y-6">

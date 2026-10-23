@@ -50,7 +50,7 @@ export function NewsList() {
                 href={newsPath(p.slug)}
                 className="group flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md transition-shadow hover:shadow-xl"
               >
-                <div className="aspect-16/9 overflow-hidden">
+                <div className="aspect-2/1 overflow-hidden sm:aspect-16/9">
                   <img
                     src={p.image}
                     alt={altFor(p.image)}

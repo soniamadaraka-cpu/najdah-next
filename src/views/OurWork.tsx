@@ -280,7 +280,7 @@ export default function OurWork() {
       </section>
 
       {/* Map */}
-      <section id="ground-operations" className="relative h-[380px] md:h-[640px]">
+      <section id="ground-operations" className="relative h-80 md:h-[640px]">
         <OfficeMap places={places} active={active} onSelect={setActive} className="h-full w-full" />
       </section>
 
