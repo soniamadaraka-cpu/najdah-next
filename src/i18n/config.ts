@@ -22,9 +22,11 @@ export function localize(lang: Lang, href: string) {
   return href === '/' ? `/${lang}` : `/${lang}${href}`
 }
 
-// '/tr/about-us' → '/about-us'
+// '/tr/about-us' → '/about-us'. Also strips '/en': on the server, English pages are served from
+// /en/... behind the scenes (src/proxy.ts), while the browser shows the plain address. Both must
+// give the same answer, or the page differs between server and browser and React fails to load it.
 export function stripLang(pathname: string) {
   const first = pathname.split('/')[1]
-  if (!isLang(first) || first === DEFAULT_LANG) return pathname
+  if (!isLang(first)) return pathname
   return pathname.slice(first.length + 1) || '/'
 }
