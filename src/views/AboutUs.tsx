@@ -93,7 +93,7 @@ export default function AboutUs() {
       {/* Mission / Vision */}
       <section className="grid bg-magenta md:grid-cols-2">
         <Reveal className="rounded-ee-[60px] bg-amber-deep px-6 py-10 text-white md:rounded-ee-[80px] md:px-14 md:py-12">
-          <h2 className="mb-4 text-xl font-bold uppercase md:mb-5 md:text-2xl">{about.mission}</h2>
+          <h2 className="mb-4 text-xl font-bold md:mb-5 md:text-2xl">{about.mission}</h2>
           <p className="max-w-lg text-lg leading-snug md:text-xl">{about.missionText}</p>
         </Reveal>
         <div className="relative bg-white">
@@ -101,7 +101,7 @@ export default function AboutUs() {
             delay={0.15}
             className="h-full rounded-ee-[60px] bg-magenta px-6 py-10 text-white md:rounded-ee-[80px] md:py-12"
           >
-            <h2 className="mb-4 text-xl font-bold uppercase md:mb-5 md:text-2xl">{about.vision}</h2>
+            <h2 className="mb-4 text-xl font-bold md:mb-5 md:text-2xl">{about.vision}</h2>
             <p className="max-w-lg leading-snug md:text-lg">{about.visionText}</p>
           </Reveal>
         </div>

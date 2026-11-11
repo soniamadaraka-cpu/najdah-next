@@ -59,7 +59,7 @@ export function NewsList() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5 md:p-6">
-                  <p className="text-xs font-bold tracking-[0.18em] text-magenta uppercase">{t.posts[p.slug].category}</p>
+                  <p className="text-sm font-semibold text-magenta">{t.posts[p.slug].category}</p>
                   <h2 className="mt-2 text-xl leading-snug font-semibold">{t.posts[p.slug].title}</h2>
                   <p className="mt-3 text-gray-700">{t.posts[p.slug].excerpt}</p>
                   <span className="mt-auto flex items-center gap-2 pt-5 font-medium text-magenta">
@@ -90,7 +90,7 @@ export function NewsPost({ slug }: { slug: string }) {
           <Link href="/news" className="inline-flex items-center gap-2 text-sm underline underline-offset-4">
             <ArrowLeft size={16} aria-hidden="true" className="rtl:rotate-180" /> {t.news.kicker}
           </Link>
-          <p className="mt-6 text-sm font-bold tracking-[0.18em] text-amber uppercase">{words.category}</p>
+          <p className="mt-6 text-sm font-semibold text-amber">{words.category}</p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

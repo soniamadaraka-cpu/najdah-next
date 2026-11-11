@@ -350,7 +350,7 @@ export default function Donate() {
         <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/60 to-black/40 rtl:bg-linear-to-l" />
         <div className="container-x relative grid items-center gap-6 py-8 md:gap-10 md:py-20 lg:grid-cols-[1fr_minmax(0,520px)]">
           <Reveal>
-            <p className="text-amber uppercase md:text-xl">{t.donate.kicker}</p>
+            <p className="font-medium text-amber md:text-xl">{t.donate.kicker}</p>
             <h1 className="mt-3 text-3xl leading-tight font-bold text-white md:mt-6 md:text-4xl">
               {t.donate.title1}
               <br />

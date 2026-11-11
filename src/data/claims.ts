@@ -30,8 +30,8 @@ export const claims = {
   // Home: urgent appeal card. Show `raised`/`goal` only when they are real, current figures.
   appeal: {
     confirmed: true,
-    title: 'El Niño Rains — Kenya',
-    text: 'Heavy rains are coming. Your gift provides food stocks and emergency kits — before the floods.',
+    title: 'El Niño rains in Kenya',
+    text: 'Heavy rains are coming. Your gift provides food stocks and emergency kits before the floods arrive.',
     donateType: 'Humanitarian Relief',
     raised: 204300, // amount raised so far (update as donations come in)
     goal: 300000, // appeal target

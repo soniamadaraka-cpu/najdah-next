@@ -26,7 +26,7 @@ export const about = {
     },
     {
       "title": "Non-discrimination",
-      "text": "Najdah delivers its programs and services without discrimination on the basis of race, religion, ethnicity, gender, clan, or social status. Aid, support, and opportunity are extended purely on the basis of need — every individual and family we work with is treated with the same fairness and respect, without exception."
+      "text": "Najdah delivers its programs and services without discrimination on the basis of race, religion, ethnicity, gender, clan, or social status. Aid, support, and opportunity are extended purely on the basis of need. Every individual and family we work with is treated with the same fairness and respect, without exception."
     }
   ]
 }

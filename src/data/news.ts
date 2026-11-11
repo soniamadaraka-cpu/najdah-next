@@ -10,7 +10,7 @@ export const posts = [
     title: 'Qurbani 2026: Sharing the Blessings of Sacrifice and Hope',
     excerpt:
       'With support from Çare Solidarity Association, Najdah’s Qurbani Programme brought the blessings of Eid to over 200,000 vulnerable people in Mandera County.',
-    homeText: 'Fresh Qurbani meat reached over 200,000 vulnerable people in Mandera — and the joy of Eid with it.',
+    homeText: 'Fresh Qurbani meat reached over 200,000 vulnerable people in Mandera, and the joy of Eid with it.',
     image: img('food-security/img_7460'),
     body: [
       'Eid-ul-Adha is a sacred reminder of faith, obedience, sacrifice, and compassion. Inspired by the spirit of Prophet Ibrahim’s willingness to sacrifice in devotion to Allah, Qurbani is more than the distribution of meat, it is an act of sharing, solidarity, and caring for those in need. In Mandera County, where recurrent drought, poverty, food insecurity, and limited livelihood opportunities continue to affect vulnerable families, the Najdah Qurbani Programmes, with generous support from Çare Solidarity Association brought the blessings of Eid to communities facing the extreme hardship.',
@@ -25,7 +25,7 @@ export const posts = [
     title: 'A scholarship, a uniform, and an orphan’s school fee',
     excerpt:
       'For a child who has lost a parent, staying in school can become a daily struggle. A school fee paid on time can keep their dreams alive.',
-    homeText: '$50 keeps an orphan in school for a whole term — and their dreams alive.',
+    homeText: '$50 keeps an orphan in school for a whole term and keeps their dreams alive.',
     image: img('education/school-building'),
     body: [
       'For a child who has lost a parent, staying in school can become a daily struggle. School fees, uniforms, books, and other basic requirements can place an impossible burden on vulnerable families. Through **Najdah Organization’s Orphans School and Madrasa Support Program**, we connect the generosity of individual donors with children who need a helping hand to continue their education.',

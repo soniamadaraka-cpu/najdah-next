@@ -212,7 +212,7 @@ export default function Home() {
               {homeStats.items.map((s, i) => (
                 <Reveal key={s.label} delay={0.4 + i * 0.1} className="text-center">
                   <CountUp value={s.value} className="text-2xl font-bold text-amber md:text-4xl" />
-                  <div className="mt-1 text-sm tracking-wide text-white uppercase">{t.home.stats[i]}</div>
+                  <div className="mt-1 text-sm text-white">{t.home.stats[i]}</div>
                 </Reveal>
               ))}
             </div>
@@ -270,7 +270,7 @@ export default function Home() {
             {visible(appeal) && (
               <Reveal className="h-full">
                 <div className="flex h-full flex-col bg-magenta p-6 text-white shadow-lg">
-                  <span className="mb-3 text-xs font-bold tracking-[0.2em] text-amber-soft uppercase">
+                  <span className="mb-3 text-sm font-semibold text-amber-soft">
                     {t.home.urgentAppeal}
                   </span>
                   <h3 className="text-xl leading-snug font-medium">{t.home.appealTitle}</h3>
@@ -327,7 +327,7 @@ export default function Home() {
                       />
                     </div>
                     <div className="p-5">
-                      <p className={`mb-2 text-xs font-bold tracking-[0.2em] uppercase ${i ? 'text-teal' : 'text-magenta'}`}>
+                      <p className={`mb-2 text-sm font-semibold ${i ? 'text-teal' : 'text-magenta'}`}>
                         {t.posts[p.slug].label} · {t.home.fieldStory}
                       </p>
                       <h3 className="font-medium">{t.posts[p.slug].title}</h3>

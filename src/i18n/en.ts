@@ -83,7 +83,7 @@ export const en = {
   newsletter: {
     title: 'Stay close to the work',
     text: 'Field updates, appeal alerts and impact reports monthly, to your inbox.',
-    thanks: 'Thank you for subscribing — look out for our next update.',
+    thanks: 'Thank you for subscribing. Look out for our next update.',
     email: 'Your email address',
     subscribe: 'Subscribe',
     subscribing: 'Subscribing…',
@@ -110,7 +110,7 @@ export const en = {
     title1: 'Relief today.',
     title2: 'Development for tomorrow',
     intro:
-      'Najdah answers the call of vulnerable communities —with emergency response when crisis strikes, and education, health, water and livelihoods that last long after',
+      'Najdah answers the call of vulnerable communities with emergency response when crisis strikes, and with education, health, water and livelihoods that last long after.',
     explore: 'Explore our work',
     otherAmount: '$ Another amount',
     otherAmountLabel: 'Another amount in US dollars',
@@ -124,8 +124,8 @@ export const en = {
       { title: 'Livelihood', items: ['Food relief', 'Cash aid', 'Economic empowerment'] },
     ],
     urgentAppeal: 'Urgent appeal',
-    appealTitle: 'El Niño Rains — Kenya',
-    appealText: 'Heavy rains are coming. Your gift provides food stocks and emergency kits — before the floods.',
+    appealTitle: 'El Niño rains in Kenya',
+    appealText: 'Heavy rains are coming. Your gift provides food stocks and emergency kits before the floods arrive.',
     amountRaised: 'Amount raised',
     raisedOf: (raised: string, goal: string): [string, string] => [raised, ` raised of ${goal}`],
     giveToAppeal: 'Give to this appeal',
@@ -142,7 +142,7 @@ export const en = {
     ],
     heroTitle: 'Najdah Organization for Relief and Development (NORD)',
     heroText:
-      'We work hand in hand with people facing recurring drought, flooding, clan conflict, and historical marginalization — building not just emergency response, but dignity, resilience, and a real pathway forward.',
+      'We work hand in hand with people facing recurring drought, flooding, clan conflict, and historical marginalization. Together we build not just emergency response, but dignity, resilience and a real pathway forward.',
     mission: 'Our mission',
     vision: 'Our vision',
     missionText: about.mission,
@@ -163,7 +163,7 @@ export const en = {
     title1: 'Eight themes.',
     title2: 'One mission.',
     intro:
-      "NORD's programming addresses the full arc of need — from urgent humanitarian response to long-term, community-owned development.",
+      "NORD's programming addresses the full arc of need, from urgent humanitarian response to long-term, community-owned development.",
     introWide: 'Each programme below opens as its own page.',
     carousel: 'Our eight themes',
     prev: 'Previous theme',
@@ -233,7 +233,7 @@ export const en = {
     title: "We'd love to hear from you",
     intro: 'Questions about donating, partnering or volunteering or a community that needs Najdah? Reach out.',
     sentTitle: 'Message sent',
-    sentText: 'Thank you — our team will get back to you soon.',
+    sentText: 'Thank you. Our team will get back to you soon.',
     sendAnother: 'Send another message',
     formTitle: 'Send us a message',
     intros: {
@@ -249,7 +249,7 @@ export const en = {
     name: 'Full name',
     email: 'Email address',
     subject: 'Subject',
-    subjectPrompt: 'Subject — Donations · Partnerships · Volunteering · Media',
+    subjectPrompt: 'Choose a subject',
     // The English names are what the backend records
     subjects: { Donations: 'Donations', Partnerships: 'Partnerships', Volunteering: 'Volunteering', Media: 'Media' } as Record<
       string,
@@ -268,11 +268,11 @@ export const en = {
     title1: 'Your gift reaches families',
     title2: 'when it matters most',
     intro:
-      'Give your Sadaqah, Zakat or Qurbani through Najdah — for emergency relief, clean water, education and livelihoods across Kenya and the Horn of Africa.',
+      'Give your Sadaqah, Zakat or Qurbani through Najdah for emergency relief, clean water, education and livelihoods across Kenya and the Horn of Africa.',
     loading: 'Loading',
     confirming: 'Confirming your payment',
     checking: 'Checking with IntaSend…',
-    paidTitle: 'Thank you — payment received',
+    paidTitle: 'Thank you, your payment was received',
     paidText: (type: string, amount: string) => `Your ${type} of ${amount} has been received. May it be accepted from you.`,
     another: 'Make another donation',
     failedTitle: 'Payment not completed',

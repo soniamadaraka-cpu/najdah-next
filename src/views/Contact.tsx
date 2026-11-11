@@ -5,7 +5,7 @@ import Link from '@/components/Link'
 import { useT } from '@/i18n/LangProvider'
 import { useSearchParams } from 'next/navigation'
 import { motion, AnimatePresence } from 'motion/react'
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, Mail, MapPin, Phone, Share2, type LucideIcon } from 'lucide-react'
 import { Reveal, CountUp } from '@/lib/motion'
 import { images } from '@/data/images'
 import HeroSlideshow from '@/components/HeroSlideshow'
@@ -21,22 +21,24 @@ const present = (lines: (CardLine | null | false | '')[]): CardLine[] => lines.f
 const textLines = (values: (string | null)[]): CardLine[] => values.filter((v): v is string => Boolean(v)).map((text) => ({ text }))
 
 // Only details Najdah has confirmed (data/org.js) are shown; empty cards are left out.
-const cards: { title: string; bar: string; lines: CardLine[] }[] = [
+const cards: { title: string; icon: LucideIcon; tone: string; lines: CardLine[] }[] = [
   {
     title: 'Email',
-    bar: 'bg-orange',
+    icon: Mail,
+    tone: 'text-orange',
     lines: textLines([org.email, org.donationsEmail]).map(({ text }) => ({ text, href: `mailto:${text}` })),
   },
   {
     title: 'Phone',
-    bar: 'bg-magenta',
+    icon: Phone,
+    tone: 'text-magenta',
     lines: present([
       org.phone && { text: org.phone, href: `tel:${org.phone.replace(/[^\d+]/g, '')}` },
       org.officeHours && { text: org.officeHours },
     ]),
   },
-  { title: 'Office', bar: 'bg-teal', lines: textLines([org.address, org.city]) }, // city translated below
-  { title: 'Social', bar: 'bg-navy', lines: org.social.map((l) => ({ text: l.label, href: l.url })) },
+  { title: 'Office', icon: MapPin, tone: 'text-teal', lines: textLines([org.address, org.city]) }, // city translated below
+  { title: 'Social', icon: Share2, tone: 'text-navy', lines: org.social.map((l) => ({ text: l.label, href: l.url })) },
 ].filter((c) => c.lines.length)
 
 // The English names are what the backend records; the form shows them in the visitor's language
@@ -80,7 +82,7 @@ export default function Contact() {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-xl text-amber uppercase"
+            className="text-xl font-medium text-amber"
           >
             {t.contact.kicker}
           </motion.p>
@@ -179,10 +181,12 @@ export default function Contact() {
           <div className="grid gap-6 sm:grid-cols-2 sm:gap-7">
             {cards.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.08}>
-                <div className="h-full overflow-hidden rounded border border-gray-300 shadow-md transition-transform hover:-translate-y-1">
-                  <div className={`h-4 ${c.bar}`} />
+                <div className="h-full rounded-lg border border-gray-200 bg-white">
                   <div className="px-4 pt-4 pb-6">
-                    <h3 className="text-lg font-medium">{t.contact.cards[c.title]}</h3>
+                    <h3 className="flex items-center gap-2 text-lg font-medium">
+                      <c.icon size={18} aria-hidden="true" className={c.tone} />
+                      {t.contact.cards[c.title]}
+                    </h3>
                     <div className="mt-3 space-y-0.5 text-sm text-gray-800">
                       {c.lines.map((l) =>
                         l.href ? (
@@ -217,7 +221,7 @@ export default function Contact() {
           {claims.contactStats.items.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.1} className="text-center">
               <CountUp value={s.value} className="text-3xl font-bold text-amber-deep md:text-4xl" />
-              <p className="mt-1 text-sm text-ink uppercase md:text-base">{t.contact.stats[i]}</p>
+              <p className="mt-1 text-sm text-ink md:text-base">{t.contact.stats[i]}</p>
             </Reveal>
           ))}
         </div>
