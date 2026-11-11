@@ -37,4 +37,4 @@ export const org: Org = {
 }
 
 // Date shown as "Last updated" on the legal pages
-export const LEGAL_UPDATED = '30 September 2026'
+export const LEGAL_UPDATED = '11 November 2026'

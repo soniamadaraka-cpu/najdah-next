@@ -20,7 +20,7 @@ type Options = { mpesa: boolean; card: false | { currency: string } }
 
 const PRESETS: Record<Method, number[]> = { mpesa: [500, 1000, 2500, 5000], card: [25, 50, 100, 250] }
 const POLL_MS = 3000
-const POLL_LIMIT = 40 // ~2 minutes for the donor to enter their PIN
+const POLL_LIMIT = 40 // ~2 minutes for IntaSend to confirm the payment
 
 const field =
   'w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 placeholder:text-gray-500 focus:border-magenta focus:bg-white focus:outline-none focus:ring-2 focus:ring-magenta/20'
@@ -56,9 +56,12 @@ export default function Donate() {
   const [method, setMethod] = useState<Method>('mpesa')
   const [amount, setAmount] = useState(1000)
   const [custom, setCustom] = useState('')
-  // Back from Pesapal's payment page (?status=return&id=...): confirm the result with the server
-  const backId = params.get('status') === 'return' ? params.get('id') : null
-  const [phase, setPhase] = useState(backId ? 'checking' : 'form') // form | sending | waiting | checking | paid | failed
+  // Back from IntaSend's payment page (?return=<donation id>): confirm the result with the server.
+  // IntaSend adds its own invoice id to the link; it may tack it on with a second "?", so split it off.
+  const [backId, backQuery] = (params.get('return') ?? '').split('?')
+  const back = new URLSearchParams(backQuery)
+  const invoice = params.get('tracking_id') ?? params.get('invoice_id') ?? back.get('tracking_id') ?? back.get('invoice_id')
+  const [phase, setPhase] = useState(backId ? 'checking' : 'form') // form | sending | checking | paid | failed
   const [error, setError] = useState('')
   // The gift as the server recorded it (shown on the thank-you message after a card payment)
   const [gift, setGift] = useState<{ type: string; amount: number; currency: string } | null>(null)
@@ -85,9 +88,6 @@ export default function Donate() {
     return () => clearTimeout(pollRef.current)
   }, [])
 
-  // ?status=cancelled when the donor cancels on Pesapal's page
-  const returned = params.get('status')
-
   const pickMethod = (m: Method) => {
     setMethod(m)
     setAmount(PRESETS[m][1])
@@ -96,6 +96,7 @@ export default function Donate() {
   }
 
   const poll = (id: string, tries = 0) => {
+    const query = invoice ? `?invoice=${encodeURIComponent(invoice)}` : ''
     pollRef.current = setTimeout(async () => {
       try {
         const { status, note, ...recorded } = await api<{
@@ -104,7 +105,7 @@ export default function Donate() {
           type: string
           amount: number
           currency: string
-        }>(`/donations/${id}/status`)
+        }>(`/donations/${id}/status${query}`)
         if (status === 'paid') {
           setGift(recorded)
           return setPhase('paid')
@@ -134,20 +135,11 @@ export default function Donate() {
     const form = Object.fromEntries(new FormData(e.currentTarget))
     setPhase('sending')
     try {
-      if (method === 'mpesa') {
-        const { id } = await api<{ id: string }>('/donations/mpesa', {
-          method: 'POST',
-          body: { type, amount: finalAmount, phone: form.phone, name: form.name },
-        })
-        setPhase('waiting')
-        poll(id)
-      } else {
-        const { url } = await api<{ url: string }>('/donations/card', {
-          method: 'POST',
-          body: { type, amount: finalAmount, email: form.email, name: form.name, lang },
-        })
-        window.location.assign(url)
-      }
+      const { url } = await api<{ url: string }>('/donations/checkout', {
+        method: 'POST',
+        body: { method, type, amount: finalAmount, phone: form.phone, email: form.email, name: form.name, lang },
+      })
+      window.location.assign(url)
     } catch (err) {
       setError((err as Error).message)
       setPhase('form')
@@ -163,7 +155,6 @@ export default function Donate() {
   }
 
   const nothingOn = options && !options.mpesa && !options.card
-  const phoneText = t.donate.phoneText(finalAmount.toLocaleString(), t.givingTypes[type])
 
   let body
   if (phase === 'checking') {
@@ -172,29 +163,6 @@ export default function Donate() {
         <span className="flex items-center justify-center gap-2 text-sm text-gray-500">
           <Loader2 size={16} className="animate-spin" /> {t.donate.checking}
         </span>
-      </Result>
-    )
-  } else if (returned === 'cancelled') {
-    body = (
-      <Result icon={XCircle} tone="text-gray-400" title={t.donate.cancelledTitle}>
-        {t.donate.cancelledText}
-        <button onClick={reset} className="mt-6 block w-full font-medium text-magenta underline">
-          {t.donate.backToForm}
-        </button>
-      </Result>
-    )
-  } else if (phase === 'waiting') {
-    body = (
-      <Result icon={Smartphone} tone="text-magenta animate-pulse" title={t.donate.phoneTitle}>
-        {phoneText[0]}
-        <strong dir="ltr">{phoneText[1]}</strong>
-        {phoneText[2]}
-        <span className="mt-5 flex items-center justify-center gap-2 text-sm text-gray-500">
-          <Loader2 size={16} className="animate-spin" /> {t.donate.waiting}
-        </span>
-        <button onClick={reset} className="mt-6 text-sm text-gray-500 underline">
-          {t.donate.cancel}
-        </button>
       </Result>
     )
   } else if (phase === 'paid') {
@@ -401,7 +369,7 @@ export default function Donate() {
               </span>
             </div>
 
-              <div key={returned === 'cancelled' ? returned : phase}>
+              <div key={phase}>
                 {options ? (
                   body
                 ) : (

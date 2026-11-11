@@ -4,5 +4,5 @@
 export const IS_PREVIEW = process.env.NEXT_PUBLIC_PREVIEW === 'true'
 
 // Forms (contact, newsletter, donations) work on the live site, and on a preview when
-// FORMS_ON=true is set (M-Pesa then runs in Safaricom's test mode, so no real money moves).
+// FORMS_ON=true is set (payments then use the backend's IntaSend mode: sandbox or live).
 export const FORMS_ON = !IS_PREVIEW || process.env.NEXT_PUBLIC_FORMS_ON === 'true'
