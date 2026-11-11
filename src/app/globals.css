@@ -34,13 +34,13 @@
 
 html {
   scroll-behavior: smooth;
-  /* 14px base on phones and 16px from tablets up: all text and spacing scale together.
-     (Najdah asked for larger pages on 2026-10-23, meaning laptops; phones stay compact.) */
+  /* 14px base on phones and 15px from tablets up: all text and spacing scale together.
+     (Najdah asked for larger pages on 2026-10-23; 16px then read as oversized, so 15px since 2026-11-11.) */
   font-size: 87.5%;
 }
 @media (min-width: 768px) {
   html {
-    font-size: 100%;
+    font-size: 93.75%;
   }
 }
 

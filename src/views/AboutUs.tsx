@@ -44,7 +44,7 @@ export default function AboutUs() {
             <h1 className="max-w-xl text-2xl leading-snug font-bold text-amber md:text-4xl">
               {about.heroTitle}
             </h1>
-            <p className="mt-5 max-w-lg leading-relaxed text-white md:mt-10">
+            <p className="mt-5 max-w-lg leading-relaxed text-white md:mt-6">
               {about.heroText}
             </p>
           </Reveal>

@@ -34,7 +34,7 @@ export default function OurPartners() {
               <br />
               {t.partners.heroTitle2}
             </h1>
-            <p className="mt-5 max-w-md leading-relaxed md:mt-10 md:leading-loose">
+            <p className="mt-5 max-w-md leading-relaxed md:mt-6">
               {t.partners.heroText}
             </p>
           </motion.div>

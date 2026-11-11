@@ -98,7 +98,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mt-4 max-w-sm leading-relaxed text-white md:mt-6 md:leading-loose"
+            className="mt-4 max-w-sm leading-relaxed text-white md:mt-6"
           >
             {t.contact.intro}
           </motion.p>
