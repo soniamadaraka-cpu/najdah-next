@@ -9,7 +9,7 @@ import { org } from '@/data/org'
 import { useT } from '@/i18n/LangProvider'
 import type { Dict } from '@/i18n/en'
 
-const columnsFor = (t: Dict): { title: string; links: [string, string][]; all: string }[] => [
+const columnsFor = (t: Dict): { title: string; links: [string, string][] }[] => [
   {
     title: t.footer.quickLinks,
     links: [
@@ -19,7 +19,6 @@ const columnsFor = (t: Dict): { title: string; links: [string, string][]; all: s
       [t.footer.aboutShort, '/about-us'],
       [t.footer.impactAreas, '/our-work'],
     ],
-    all: '/about-us',
   },
   {
     title: t.nav.work,
@@ -30,7 +29,6 @@ const columnsFor = (t: Dict): { title: string; links: [string, string][]; all: s
       [t.footer.foodSecurity, '/our-work/food-security-livelihoods'],
       [t.footer.emergencies, '/our-work/emergency-response'],
     ],
-    all: '/our-work',
   },
   {
     title: t.footer.getInvolved,
@@ -40,7 +38,6 @@ const columnsFor = (t: Dict): { title: string; links: [string, string][]; all: s
       [t.footer.partnerWithUs, '/our-partners'],
       [t.footer.qurbaniSadaqah, DONATE_URL],
     ],
-    all: '/our-partners',
   },
 ]
 
@@ -76,11 +73,6 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <Link href={col.all} className="font-semibold text-amber-soft transition-colors hover:text-white">
-                    {t.common.viewAll}
-                  </Link>
-                </li>
               </ul>
             </div>
           ))}

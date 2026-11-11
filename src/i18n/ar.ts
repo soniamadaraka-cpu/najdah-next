@@ -24,7 +24,6 @@ export const ar: Dict = {
     donateNow: 'تبرّع الآن',
     volunteer: 'تطوّع',
     readMore: 'اقرأ المزيد',
-    viewAll: 'عرض الكل',
     secure: 'آمن',
     makeDonation: 'قدّم تبرعًا',
     privacyPolicy: 'سياسة الخصوصية',

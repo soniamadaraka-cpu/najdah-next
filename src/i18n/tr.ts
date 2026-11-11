@@ -24,7 +24,6 @@ export const tr: Dict = {
     donateNow: 'Hemen bağış yap',
     volunteer: 'Gönüllü Ol',
     readMore: 'Devamını oku',
-    viewAll: 'Tümünü gör',
     secure: 'Güvenli',
     makeDonation: 'Bağış yapın',
     privacyPolicy: 'Gizlilik politikası',

@@ -39,7 +39,6 @@ export const en = {
     donateNow: 'Donate now',
     volunteer: 'Volunteer',
     readMore: 'Read more',
-    viewAll: 'View all',
     secure: 'Secure',
     makeDonation: 'Make a donation',
     privacyPolicy: 'Privacy policy',
