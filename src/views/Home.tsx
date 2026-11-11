@@ -148,13 +148,16 @@ export default function Home() {
         <div className="container-x relative pt-8 pb-10 md:pt-20 md:pb-14">
           <div className="flex items-start justify-between gap-10">
           <div className="max-w-2xl">
-              <motion.span
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="inline-block rounded-full bg-orange-deep px-5 py-2 text-xs font-semibold tracking-wide text-white uppercase sm:text-sm"
-              >
-                {t.home.badge}
-              </motion.span>
+              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
+                <Link
+                  href="/our-work/emergency-response"
+                  className="group inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-e-md border-s-4 border-orange-deep bg-black/40 py-2 ps-3 pe-4 text-sm text-white backdrop-blur-sm transition-colors hover:bg-black/55 sm:text-base"
+                >
+                  <span className="font-semibold">{t.home.badgeLabel}</span>
+                  <span className="text-white/80">{t.home.badge}</span>
+                  <ArrowRight size={16} className="text-white/70 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
+                </Link>
+              </motion.div>
               <motion.h1
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}

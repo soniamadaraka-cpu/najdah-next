@@ -90,7 +90,8 @@ export const tr: Dict = {
   social: { list: 'Sosyal medyada Najdah', on: (name) => `${name} üzerinde Najdah (yeni sekmede açılır)` },
 
   home: {
-    badge: 'Acil durum · Afrika Boynuzu insani yardım',
+    badgeLabel: 'Acil müdahale',
+    badge: 'Afrika Boynuzu genelinde insani yardım',
     title1: 'Bugün yardım.',
     title2: 'Yarın kalkınma',
     intro:

@@ -106,7 +106,8 @@ export const en = {
   social: { list: 'Najdah on social media', on: (name: string) => `Najdah on ${name} (opens in a new tab)` },
 
   home: {
-    badge: 'Emergency · Horn of Africa humanitarian relief',
+    badgeLabel: 'Emergency response',
+    badge: 'Humanitarian relief across the Horn of Africa',
     title1: 'Relief today.',
     title2: 'Development for tomorrow',
     intro:
