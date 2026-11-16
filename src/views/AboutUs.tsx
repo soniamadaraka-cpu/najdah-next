@@ -6,6 +6,7 @@ import { images, altFor } from '@/data/images'
 import HeroSlideshow from '@/components/HeroSlideshow'
 import { media } from '@/data/claims'
 import { useT } from '@/i18n/LangProvider'
+import { org } from '@/data/org'
 
 // The numbers; their labels are in the language files (about.facts)
 const FACTS = ['2012', '8', '20+', '7']
@@ -74,7 +75,7 @@ export default function AboutUs() {
               src={images.aboutVideo}
               alt={altFor(images.aboutVideo)}
               loading="lazy"
-              className="aspect-video w-full object-cover sm:aspect-4/3"
+              className="aspect-video w-full rounded-3xl object-cover sm:aspect-4/3"
             />
           </Reveal>
           <Reveal delay={0.15} className="space-y-4 md:space-y-6">
@@ -90,20 +91,19 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* Mission / Vision */}
-      <section className="grid bg-magenta md:grid-cols-2">
-        <Reveal className="rounded-ee-[60px] bg-amber-deep px-6 py-10 text-white md:rounded-ee-[80px] md:px-14 md:py-12">
-          <h2 className="mb-4 text-xl font-bold md:mb-5 md:text-2xl">{about.mission}</h2>
-          <p className="max-w-lg text-lg leading-snug md:text-xl">{about.missionText}</p>
-        </Reveal>
-        <div className="relative bg-white">
-          <Reveal
-            delay={0.15}
-            className="h-full rounded-ee-[60px] bg-magenta px-6 py-10 text-white md:rounded-ee-[80px] md:py-12"
-          >
-            <h2 className="mb-4 text-xl font-bold md:mb-5 md:text-2xl">{about.vision}</h2>
-            <p className="max-w-lg leading-snug md:text-lg">{about.visionText}</p>
-          </Reveal>
+      {/* Mission / Vision: two rounded cards, each statement quoted and signed */}
+      <section className="bg-gray-50">
+        <div className="container-x grid gap-5 py-12 md:grid-cols-2 md:gap-6 md:py-16">
+          {[
+            { title: about.mission, text: about.missionText, tone: 'bg-amber-deep' },
+            { title: about.vision, text: about.visionText, tone: 'bg-magenta' },
+          ].map((card, i) => (
+            <Reveal key={card.title} delay={i * 0.15} className={`flex flex-col rounded-3xl p-8 text-white md:p-10 ${card.tone}`}>
+              <h2 className="text-xl font-bold md:text-2xl">{card.title}</h2>
+              <p className="mt-5 mb-8 text-lg leading-relaxed text-white/90 italic md:text-xl">“{card.text}”</p>
+              <p className="mt-auto border-t border-white/20 pt-5 text-sm text-white/75">{org.name}</p>
+            </Reveal>
+          ))}
         </div>
       </section>
 
@@ -112,17 +112,15 @@ export default function AboutUs() {
         <LogoShapes className="absolute top-24 -start-24 w-[460px] opacity-10" />
         <div className="container-x relative grid gap-8 py-12 md:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
           <Reveal>
-            <h2 className="text-4xl leading-[0.95] font-medium text-magenta uppercase md:text-6xl">
-              {about.valuesTitle1}
-              <br />
-              {about.valuesTitle2}
+            <h2 className="text-4xl leading-tight font-bold text-magenta md:text-5xl">
+              {about.valuesTitle1} {about.valuesTitle2}
             </h2>
-            <p className="mt-2 text-xl font-medium md:text-3xl">{about.valuesKicker}</p>
+            <p className="mt-2 text-xl font-medium md:text-2xl">{about.valuesKicker}</p>
             <p className="mt-5 max-w-md text-lg leading-snug md:mt-8 md:text-xl">
               {about.valuesText}
             </p>
           </Reveal>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             {about.values.map((v, i) => {
               const active = activeValue === i
               // with an odd number of values the last card spans both columns and sizes to its text
@@ -132,12 +130,12 @@ export default function AboutUs() {
                   <button
                     onMouseEnter={() => setActiveValue(i)}
                     onFocus={() => setActiveValue(i)}
-                    className={`h-full w-full border p-5 text-start shadow-md transition-colors duration-300 ${wide ? '' : 'sm:min-h-[240px]'} ${
-                      active ? 'border-magenta bg-magenta text-white' : 'border-gray-300 bg-white'
+                    className={`h-full w-full rounded-2xl border p-6 text-start transition-colors duration-300 ${wide ? '' : 'sm:min-h-[220px]'} ${
+                      active ? 'border-magenta bg-magenta text-white' : 'border-gray-200 bg-white'
                     }`}
                   >
                     <h3 className="text-lg font-semibold">{v.title}</h3>
-                    <p className={`mt-2 text-sm leading-snug sm:mt-4 ${active ? 'text-white' : 'text-gray-800'}`}>
+                    <p className={`mt-2 text-sm leading-relaxed sm:mt-3 ${active ? 'text-white/90' : 'text-gray-700'}`}>
                       {v.text}
                     </p>
                   </button>
@@ -150,7 +148,7 @@ export default function AboutUs() {
 
       {/* How we work */}
       <section className="container-x pt-4 pb-4">
-        <Reveal className="flex flex-col justify-between gap-5 bg-magenta px-6 py-8 shadow-lg md:flex-row md:items-center md:gap-6 md:py-10">
+        <Reveal className="flex flex-col justify-between gap-5 rounded-3xl bg-magenta px-8 py-8 md:flex-row md:items-center md:gap-6 md:px-10 md:py-10">
           <div>
             <h3 className="text-xl font-medium text-white">{about.howTitle}</h3>
             <p className="mt-3 max-w-3xl text-sm text-white/90">
@@ -162,7 +160,7 @@ export default function AboutUs() {
             {media.annualReport ? (
               <a
                 href={media.annualReport}
-                className="inline-block rounded bg-amber-deep px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-deep"
+                className="inline-block rounded-full bg-amber-deep px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-deep"
               >
                 {about.report}
               </a>
@@ -170,7 +168,7 @@ export default function AboutUs() {
               <>
                 <button
                   onClick={() => setReportNote(true)}
-                  className="rounded bg-amber-deep px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-deep"
+                  className="rounded-full bg-amber-deep px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-deep"
                 >
                   {about.report}
                 </button>
