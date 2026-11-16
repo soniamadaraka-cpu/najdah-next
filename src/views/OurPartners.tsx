@@ -57,13 +57,13 @@ export default function OurPartners() {
               <Reveal key={p.name} delay={i * 0.05} className="h-full">
                 <div
                   onMouseEnter={() => setHovered(i)}
-                  className={`flex h-full flex-col items-center justify-center gap-2 rounded border px-2 py-3 text-center shadow-md transition-all duration-300 sm:min-h-44 sm:gap-3 sm:px-4 sm:py-5 ${
+                  className={`flex h-full flex-col items-center justify-center gap-2 rounded-2xl border px-2 py-3 text-center transition-colors duration-300 sm:min-h-44 sm:gap-3 sm:px-4 sm:py-5 ${
                     on
-                      ? '-translate-y-1 border-amber-deep bg-amber-deep text-white shadow-lg'
-                      : 'border-gray-300 bg-white text-ink'
+                      ? 'border-amber-deep bg-amber-deep text-white'
+                      : 'border-gray-200 bg-white text-ink'
                   }`}
                 >
-                  <span className="flex h-14 w-full items-center justify-center rounded bg-white p-1.5 sm:h-20 sm:p-2">
+                  <span className="flex h-14 w-full items-center justify-center rounded-xl bg-white p-1.5 sm:h-20 sm:p-2">
                     <img src={p.logo} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
                   </span>
                   <span className="text-sm leading-snug sm:text-lg">{p.name}</span>
@@ -76,7 +76,8 @@ export default function OurPartners() {
       </section>
 
       {/* Become a partner */}
-      <section className="relative overflow-hidden rounded-ee-[40px]">
+      <section className="container-x">
+        <div className="relative overflow-hidden rounded-3xl">
         <img
           data-parallax
           src={images.partnersBanner}
@@ -85,7 +86,7 @@ export default function OurPartners() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/45" />
-        <Reveal className="container-x relative flex flex-col gap-6 py-10 text-white md:flex-row md:items-end md:justify-between md:gap-8 md:px-24 md:py-20">
+        <Reveal className="relative flex flex-col gap-6 px-6 py-10 text-white sm:px-10 md:flex-row md:items-end md:justify-between md:gap-8 md:px-14 md:py-16">
           <div>
             <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">
               {t.partners.ctaTitle}
@@ -101,6 +102,7 @@ export default function OurPartners() {
             {t.partners.become}
           </Link>
         </Reveal>
+        </div>
       </section>
     </div>
   )

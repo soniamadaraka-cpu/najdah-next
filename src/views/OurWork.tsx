@@ -233,7 +233,7 @@ export default function OurWork() {
 
         <Reveal
           delay={0.1}
-          className="mt-8 flex max-w-xl flex-col gap-4 rounded-ee-[50px] bg-amber-deep px-5 py-5 text-white sm:flex-row sm:items-center sm:gap-8"
+          className="mt-8 flex max-w-xl flex-col gap-4 rounded-3xl bg-amber-deep px-6 py-5 text-white sm:flex-row sm:items-center sm:gap-8"
         >
           <div>
             <p className="text-2xl font-medium">{t.places.Nairobi}</p>

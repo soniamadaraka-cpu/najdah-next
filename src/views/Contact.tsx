@@ -45,7 +45,7 @@ const cards: { title: string; icon: LucideIcon; tone: string; lines: CardLine[] 
 const subjects = ['Donations', 'Partnerships', 'Volunteering', 'Media']
 
 const field =
-  'w-full rounded border border-gray-400 bg-gray-100 px-3 py-3 text-lg placeholder:text-gray-600 focus:border-magenta focus:bg-white focus:outline-none focus:ring-2 focus:ring-magenta/20'
+  'w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-lg placeholder:text-gray-500 focus:border-magenta focus:bg-white focus:outline-none focus:ring-2 focus:ring-magenta/20'
 
 export default function Contact() {
   const t = useT()
@@ -107,7 +107,7 @@ export default function Contact() {
 
       {/* Form + info */}
       <section className="container-x grid gap-8 py-10 md:gap-10 md:py-16 lg:grid-cols-[1fr_0.95fr] lg:gap-14">
-        <Reveal className="scroll-mt-44 xl:scroll-mt-36 rounded border border-gray-300 p-5 shadow-md md:p-8">
+        <Reveal className="scroll-mt-44 xl:scroll-mt-36 rounded-3xl border border-gray-200 p-5 md:p-8">
           <span id="message" className="block scroll-mt-44 xl:scroll-mt-36" />
           <AnimatePresence mode="wait">
             {sent ? (
@@ -154,14 +154,14 @@ export default function Contact() {
                 {/* honeypot: hidden from people, bots fill it in */}
                 <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 {error && (
-                  <p role="alert" className="rounded bg-red-50 px-4 py-3 text-sm text-red-700">
+                  <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
                     {error}
                   </p>
                 )}
                 <button
                   type="submit"
                   disabled={sending}
-                  className="rounded bg-orange-deep px-6 py-2.5 text-base font-medium text-white transition-colors hover:bg-orange-deeper disabled:opacity-60"
+                  className="rounded-full bg-orange-deep px-7 py-2.5 text-base font-medium text-white transition-colors hover:bg-orange-deeper disabled:opacity-60"
                 >
                   {sending ? t.contact.sending : t.contact.send}
                 </button>
@@ -181,7 +181,7 @@ export default function Contact() {
           <div className="grid gap-6 sm:grid-cols-2 sm:gap-7">
             {cards.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.08}>
-                <div className="h-full rounded-lg border border-gray-200 bg-white">
+                <div className="h-full rounded-2xl border border-gray-200 bg-white">
                   <div className="px-4 pt-4 pb-6">
                     <h3 className="flex items-center gap-2 text-lg font-medium">
                       <c.icon size={18} aria-hidden="true" className={c.tone} />
@@ -203,7 +203,7 @@ export default function Contact() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.2} className="mt-6 h-48 overflow-hidden sm:mt-7 sm:h-72 sm:w-2/3">
+          <Reveal delay={0.2} className="mt-6 h-48 overflow-hidden rounded-3xl sm:mt-7 sm:h-72 sm:w-2/3">
             <OfficeMap
               places={[{ ...headquarters, label: t.places[headquarters.name], role: t.placeRoles.headOffice }]}
               center={headquarters.coords}

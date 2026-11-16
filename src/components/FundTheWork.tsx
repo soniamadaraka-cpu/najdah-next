@@ -8,8 +8,8 @@ import { DONATE_URL } from '@/data/site'
 export default function FundTheWork() {
   const t = useT()
   return (
-    <section className="mt-12 md:mt-16">
-      <Reveal className="flex flex-col gap-6 rounded-ee-[80px] bg-magenta px-6 py-10 text-white sm:px-12 md:flex-row md:items-center md:justify-between md:px-16 md:py-12">
+    <section className="container-x mt-12 md:mt-16">
+      <Reveal className="flex flex-col gap-6 rounded-3xl bg-magenta px-6 py-10 text-white sm:px-12 md:flex-row md:items-center md:justify-between md:px-16 md:py-12">
         <div>
           <h2 className="text-2xl font-bold md:text-3xl">{t.fund.title}</h2>
           <p className="mt-3 max-w-sm text-lg leading-snug">

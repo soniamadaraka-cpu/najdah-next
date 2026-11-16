@@ -233,7 +233,7 @@ export default function Home() {
               <Link
                 data-tilt
                 href={w.to}
-                className="group relative flex h-48 flex-col overflow-hidden rounded-sm p-5 pt-6 text-white shadow-lg sm:h-[440px] sm:p-6 sm:pt-20"
+                className="group relative flex h-48 flex-col overflow-hidden rounded-3xl p-5 pt-6 text-white sm:h-[440px] sm:p-6 sm:pt-20"
               >
                 <img
                   src={w.image}
@@ -269,7 +269,7 @@ export default function Home() {
           <div className="grid gap-6 md:grid-cols-3">
             {visible(appeal) && (
               <Reveal className="h-full">
-                <div className="flex h-full flex-col bg-magenta p-6 text-white shadow-lg">
+                <div className="flex h-full flex-col rounded-3xl bg-magenta p-7 text-white">
                   <span className="mb-3 text-sm font-semibold text-amber-soft">
                     {t.home.urgentAppeal}
                   </span>
@@ -302,7 +302,7 @@ export default function Home() {
                     )}
                     <Link
                       href={appeal.donateType ? `${DONATE_URL}?type=${encodeURIComponent(appeal.donateType)}` : DONATE_URL}
-                      className="mt-4 inline-block rounded bg-amber-deep px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-orange-deep"
+                      className="mt-4 inline-block rounded-full bg-amber-deep px-5 py-2 text-sm font-semibold transition-colors hover:bg-orange-deep"
                     >
                       {t.home.giveToAppeal}
                     </Link>
@@ -316,7 +316,7 @@ export default function Home() {
                 <Reveal key={p.slug} delay={(i + 1) * 0.1} className="h-full">
                   <Link
                     href={newsPath(p.slug)}
-                    className="group block h-full overflow-hidden border border-gray-200 bg-white shadow-md transition-shadow hover:shadow-lg"
+                    className="group block h-full overflow-hidden rounded-3xl border border-gray-200 bg-white transition-colors hover:border-gray-300"
                   >
                     <div className="h-36 overflow-hidden sm:h-44">
                       <img

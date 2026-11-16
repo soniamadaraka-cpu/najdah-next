@@ -47,7 +47,7 @@ export default function Newsletter() {
                 autoComplete="email"
                 placeholder={t.newsletter.email}
                 aria-label={t.newsletter.email}
-                className="w-full flex-1 rounded-full border-2 border-ink px-6 py-2.5 md:px-8 md:py-3 md:text-lg placeholder:text-gray-500 focus:border-magenta focus:outline-none"
+                className="w-full flex-1 rounded-full border border-gray-300 bg-white px-6 py-2.5 md:px-8 md:py-3 md:text-lg placeholder:text-gray-500 focus:border-magenta focus:outline-none"
               />
               {/* honeypot: hidden from people, bots fill it in */}
               <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />

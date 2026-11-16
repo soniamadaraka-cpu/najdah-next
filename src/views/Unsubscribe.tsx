@@ -26,7 +26,7 @@ export default function Unsubscribe() {
     <section className="container-x max-w-xl py-16 md:py-24">
       <h1 className="text-3xl font-bold">{t.unsubscribe.title}</h1>
       {state === 'done' ? (
-        <p role="status" className="mt-6 rounded bg-teal/10 px-5 py-4 text-lg text-ink">
+        <p role="status" className="mt-6 rounded-2xl bg-teal/10 px-5 py-4 text-lg text-ink">
           {t.unsubscribe.done}
         </p>
       ) : (
@@ -40,7 +40,7 @@ export default function Unsubscribe() {
             type="email"
             required
             autoComplete="email"
-            className="w-full rounded border border-gray-400 px-4 py-3 text-lg focus:border-magenta focus:outline-none"
+            className="w-full rounded-xl border border-gray-300 px-4 py-3 text-lg focus:border-magenta focus:outline-none"
           />
           {error && (
             <p role="alert" className="text-sm text-red-700">

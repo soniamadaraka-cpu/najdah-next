@@ -82,7 +82,7 @@ export default function Theme({ slug }: { slug: string }) {
                   delay={(i % 3) * 0.08}
                   className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
                 >
-                  <div className="h-full rounded-b-[48px] border-t-[6px] border-amber bg-cream/60 px-5 pt-5 pb-8 transition-all md:px-6 md:pt-6 md:pb-10 duration-300 hover:-translate-y-1.5 hover:border-orange hover:shadow-lg">
+                  <div className="h-full rounded-3xl border border-amber/30 bg-cream/60 px-5 pt-5 pb-8 transition-colors duration-300 md:px-6 md:pt-6 md:pb-10 hover:border-amber">
                     <h3 className="text-xl font-bold">{a.title}</h3>
                     <p className="mt-2 leading-relaxed text-gray-700">{a.text}</p>
                   </div>
@@ -93,7 +93,7 @@ export default function Theme({ slug }: { slug: string }) {
         )}
 
         {theme.closingTitle && (
-          <Reveal className="mt-10 rounded-ee-[60px] bg-magenta px-6 py-8 md:mt-16 md:py-10 text-white sm:px-10 md:px-14">
+          <Reveal className="mt-10 rounded-3xl bg-magenta px-6 py-8 md:mt-16 md:py-10 text-white sm:px-10 md:px-14">
             <h2 className="text-2xl font-bold md:text-3xl">{theme.closingTitle}</h2>
             <div className="mt-4 max-w-3xl space-y-4">
               {theme.closing.map((para) => (
@@ -118,7 +118,7 @@ export default function Theme({ slug }: { slug: string }) {
             <Reveal key={th.slug} delay={i * 0.05}>
               <Link
                 href={themePath(th.slug)}
-                className="group flex h-36 flex-col items-center justify-end rounded-b-full sm:h-44 bg-amber-deep px-3 pb-8 text-center text-white shadow-md transition-all hover:-translate-y-1 hover:bg-orange-deep"
+                className="group flex h-32 flex-col items-center justify-center rounded-2xl bg-amber-deep px-3 text-center text-white transition-colors hover:bg-orange-deep sm:h-36"
               >
                 <span className="text-sm leading-tight font-bold">{t.themes[th.slug].title}</span>
                 <span className="mt-3 flex h-5 w-5 items-center justify-center rounded-full bg-white text-amber-deep transition-transform group-hover:rotate-90">

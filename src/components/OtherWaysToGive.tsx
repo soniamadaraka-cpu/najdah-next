@@ -54,7 +54,7 @@ export default function OtherWaysToGive({ type }: { type: string }) {
       </Reveal>
 
       <div className="mt-6 grid gap-4 md:mt-8 md:gap-6 lg:grid-cols-2">
-        <Reveal className="rounded-lg border border-gray-200 p-5 shadow-md md:p-8">
+        <Reveal className="rounded-3xl border border-gray-200 p-5 md:p-8">
           <h3 className="flex items-center gap-2 text-xl font-semibold">
             <Smartphone size={22} className="text-[#3aa335]" aria-hidden="true" /> {t.giving.paybill}
           </h3>
@@ -79,7 +79,7 @@ export default function OtherWaysToGive({ type }: { type: string }) {
           <p className="mt-4 text-sm text-gray-600">{t.giving.paybillName} {PAYBILL_NAME}</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="rounded-lg border border-gray-200 p-5 shadow-md md:p-8">
+        <Reveal delay={0.1} className="rounded-3xl border border-gray-200 p-5 md:p-8">
           <h3 className="flex items-center gap-2 text-xl font-semibold">
             <Landmark size={22} className="text-magenta" aria-hidden="true" /> {t.giving.bank}
           </h3>

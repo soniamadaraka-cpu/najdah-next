@@ -48,7 +48,7 @@ export function NewsList() {
             <Reveal key={p.slug} delay={i * 0.1} className="h-full">
               <Link
                 href={newsPath(p.slug)}
-                className="group flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md transition-shadow hover:shadow-xl"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white transition-colors hover:border-gray-300"
               >
                 <div className="aspect-2/1 overflow-hidden sm:aspect-16/9">
                   <img
@@ -111,7 +111,7 @@ export function NewsPost({ slug }: { slug: string }) {
         </div>
 
         {post.cta && (
-          <Reveal className="mt-8 flex max-w-3xl md:mt-12 flex-col gap-5 rounded-ee-[60px] bg-magenta px-6 py-8 text-white sm:flex-row sm:items-center sm:justify-between sm:px-10">
+          <Reveal className="mt-8 flex max-w-3xl md:mt-12 flex-col gap-5 rounded-3xl bg-magenta px-6 py-8 text-white sm:flex-row sm:items-center sm:justify-between sm:px-10">
             <p className="text-xl font-bold">{words.ctaTitle ?? post.cta.title}</p>
             <Link
               href={`${DONATE_URL}?type=${encodeURIComponent(post.cta.type ?? 'General')}&amount=${post.cta.amount}`}
