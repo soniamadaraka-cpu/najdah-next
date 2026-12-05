@@ -70,7 +70,7 @@ export function Privacy() {
               <td className="py-2 pr-4">Donate by M-Pesa</td>
               <td className="py-2 pr-4">
                 Your phone number, the amount and type of gift, your name if you give it, and the M-Pesa receipt
-                number. You confirm the payment on IntaSend's page.
+                number. You confirm the payment on Paystack's page.
               </td>
               <td className="py-2">Process your gift and keep the financial records the law requires</td>
             </tr>
@@ -78,7 +78,7 @@ export function Privacy() {
               <td className="py-2 pr-4">Donate by card</td>
               <td className="py-2 pr-4">
                 The amount and type of gift, your email, your name if you give it, and a payment reference. You enter
-                your card details on IntaSend's page; we never see or store them.
+                your card details on Paystack's page; we never see or store them.
               </td>
               <td className="py-2">Process your gift, send a receipt and keep financial records</td>
             </tr>
@@ -98,9 +98,9 @@ export function Privacy() {
       <p>We share information only with the services that run the website and payments for us:</p>
       <ul className="list-disc space-y-2 pl-6">
         <li>
-          <strong>IntaSend</strong>, a Kenyan payment service provider, processes M-Pesa and card payments; see{' '}
-          <a href="https://intasend.com/privacy-policy" className="text-magenta underline">
-            IntaSend's privacy policy
+          <strong>Paystack</strong>, a licensed payment service provider, processes M-Pesa and card payments; see{' '}
+          <a href="https://paystack.com/ke/privacy" className="text-magenta underline">
+            Paystack's privacy policy
           </a>
           . M-Pesa payments also pass through <strong>Safaricom</strong>.
         </li>
@@ -229,12 +229,12 @@ export function Refunds() {
       <H>Making a donation</H>
       <ul className="list-disc space-y-2 pl-6">
         <li>
-          Online gifts are processed by IntaSend. You pay on IntaSend's secure page, then come back to this website.
+          Online gifts are processed by Paystack. You pay on Paystack's secure page, then come back to this website.
         </li>
         <li>M-Pesa gifts are in Kenyan shillings. You confirm the payment with your M-Pesa PIN on your phone.</li>
         <li>Card gifts are in the currency shown on the donation form.</li>
         <li>
-          Receipts: Safaricom sends an M-Pesa confirmation SMS. For card gifts, IntaSend sends a payment confirmation
+          Receipts: Safaricom sends an M-Pesa confirmation SMS. For card gifts, Paystack sends a payment confirmation
           to the email address you give.
         </li>
       </ul>
@@ -282,9 +282,9 @@ export function Cookies() {
       <H>Other services</H>
       <ul className="list-disc space-y-2 pl-6">
         <li>
-          When you donate you move to IntaSend's payment page, where IntaSend's own cookies apply (see{' '}
-          <a href="https://intasend.com/privacy-policy" className="text-magenta underline">
-            IntaSend's privacy policy
+          When you donate you move to Paystack's payment page, where Paystack's own cookies apply (see{' '}
+          <a href="https://paystack.com/ke/privacy" className="text-magenta underline">
+            Paystack's privacy policy
           </a>
           ).
         </li>

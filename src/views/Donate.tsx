@@ -18,9 +18,10 @@ type Method = 'mpesa' | 'card'
 // What the backend has switched on (GET /api/donations/options)
 type Options = { mpesa: boolean; card: false | { currency: string } }
 
-const PRESETS: Record<Method, number[]> = { mpesa: [500, 1000, 2500, 5000], card: [25, 50, 100, 250] }
+// Suggested amounts by currency (M-Pesa is always KES; cards are KES or USD, as the server says)
+const PRESETS: Record<string, number[]> = { KES: [500, 1000, 2500, 5000], USD: [25, 50, 100, 250] }
 const POLL_MS = 3000
-const POLL_LIMIT = 40 // ~2 minutes for IntaSend to confirm the payment
+const POLL_LIMIT = 40 // ~2 minutes for Paystack to confirm the payment
 
 const field =
   'w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 placeholder:text-gray-500 focus:border-magenta focus:bg-white focus:outline-none focus:ring-2 focus:ring-magenta/20'
@@ -56,11 +57,9 @@ export default function Donate() {
   const [method, setMethod] = useState<Method>('mpesa')
   const [amount, setAmount] = useState(1000)
   const [custom, setCustom] = useState('')
-  // Back from IntaSend's payment page (?return=<donation id>): confirm the result with the server.
-  // IntaSend adds its own invoice id to the link; it may tack it on with a second "?", so split it off.
-  const [backId, backQuery] = (params.get('return') ?? '').split('?')
-  const back = new URLSearchParams(backQuery)
-  const invoice = params.get('tracking_id') ?? params.get('invoice_id') ?? back.get('tracking_id') ?? back.get('invoice_id')
+  // Back from Paystack's payment page (?return=<donation id>&reference=<donation id>):
+  // confirm the result with the server.
+  const backId = (params.get('return') ?? params.get('reference') ?? '').split('?')[0]
   const [phase, setPhase] = useState(backId ? 'checking' : 'form') // form | sending | checking | paid | failed
   const [error, setError] = useState('')
   // The gift as the server recorded it (shown on the thank-you message after a card payment)
@@ -69,19 +68,22 @@ export default function Donate() {
 
   const currency = method === 'mpesa' ? 'KES' : (options?.card && options.card.currency) || 'USD'
   const finalAmount = custom ? Number(custom) : amount
+  const presets = PRESETS[currency] ?? PRESETS.KES
 
   useEffect(() => {
     api<Options>('/donations/options')
       .then((o) => {
         setOptions(o)
+        const cardPresets = (o.card && PRESETS[o.card.currency]) || PRESETS.KES
+        // Amounts in links are US dollars, so they only carry over when cards are in USD
         const usd = Number(params.get('amount'))
-        if (usd > 0 && o.card) {
+        if (usd > 0 && o.card && o.card.currency === 'USD') {
           setMethod('card')
-          if (PRESETS.card.includes(usd)) setAmount(usd)
+          if (cardPresets.includes(usd)) setAmount(usd)
           else setCustom(String(usd))
         } else if (!o.mpesa && o.card) {
           setMethod('card')
-          setAmount(PRESETS.card[1])
+          setAmount(cardPresets[1])
         }
       })
       .catch(() => setOptions({ mpesa: false, card: false }))
@@ -90,13 +92,13 @@ export default function Donate() {
 
   const pickMethod = (m: Method) => {
     setMethod(m)
-    setAmount(PRESETS[m][1])
+    const cur = m === 'mpesa' ? 'KES' : (options?.card && options.card.currency) || 'USD'
+    setAmount((PRESETS[cur] ?? PRESETS.KES)[1])
     setCustom('')
     setError('')
   }
 
   const poll = (id: string, tries = 0) => {
-    const query = invoice ? `?invoice=${encodeURIComponent(invoice)}` : ''
     pollRef.current = setTimeout(async () => {
       try {
         const { status, note, ...recorded } = await api<{
@@ -105,7 +107,7 @@ export default function Donate() {
           type: string
           amount: number
           currency: string
-        }>(`/donations/${id}/status${query}`)
+        }>(`/donations/${id}/status`)
         if (status === 'paid') {
           setGift(recorded)
           return setPhase('paid')
@@ -253,7 +255,7 @@ export default function Donate() {
 
         {/* Amount */}
         <div className="grid grid-cols-4 gap-2">
-          {PRESETS[method].map((a) => (
+          {presets.map((a) => (
             <button
               type="button"
               key={a}
