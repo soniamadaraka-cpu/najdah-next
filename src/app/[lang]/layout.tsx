@@ -10,7 +10,17 @@ import { Analytics } from '@vercel/analytics/next'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  icons: { icon: '/logo-mark.png', apple: '/apple-touch-icon.png' },
+  // Tab and Google search-result icon: the Najdah mark (sizes Google accepts are multiples of 48)
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/icon-48.png', type: 'image/png', sizes: '48x48' },
+      { url: '/icon-96.png', type: 'image/png', sizes: '96x96' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
 }
 
 export const viewport: Viewport = { themeColor: '#9a004e' }
