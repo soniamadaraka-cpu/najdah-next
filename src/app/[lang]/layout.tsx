@@ -6,6 +6,7 @@ import '../globals.css'
 import { BASE_URL } from '@/lib/meta'
 import { LANGS, dirOf, isLang } from '@/i18n/config'
 import { LangProvider } from '@/i18n/LangProvider'
+import { Analytics } from '@vercel/analytics/next'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -26,6 +27,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
     <html lang={lang} dir={dirOf(lang)}>
       <body>
         <LangProvider lang={lang}>{children}</LangProvider>
+        <Analytics />
       </body>
     </html>
   )
