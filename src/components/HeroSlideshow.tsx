@@ -37,6 +37,8 @@ export default function HeroSlideshow({ photos, className = '', position = 'cent
       <img
         data-parallax
         src={photos[0]}
+        fetchPriority="high"
+        decoding="async"
         alt=""
         className={`absolute inset-0 h-full w-full object-cover ${className}`}
         style={{ objectPosition: position }}
