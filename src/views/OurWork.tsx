@@ -158,7 +158,7 @@ function ThemesArch() {
           className="absolute left-[-12%] w-[124%] overflow-hidden rounded-[50%] border-[5px] border-amber"
           style={{ aspectRatio: '124 / 100', top: `${(-0.59 / HEIGHT) * 100}%` }}
         >
-          <img src={images.workHero} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_75%]" />
+          <img src={images.workHero} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[50%_75%]" />
           <div className="absolute inset-0 bg-black/45" />
           <div className="absolute inset-x-0 bottom-[20%] mx-auto max-w-[48%] text-center text-white">
             <h1 className="text-[clamp(26px,3.1vw,56px)] leading-[1.1] font-extrabold">
@@ -176,7 +176,7 @@ function ThemesArch() {
       {/* Mobile: dome on top, pillars in a grid */}
       <section className="md:hidden">
         <div className="relative overflow-hidden rounded-b-[50%] border-b-[5px] border-amber pt-10 pb-14">
-          <img src={images.workHero} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={images.workHero} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative px-6 text-center text-white">
             <h1 className="text-2xl leading-tight font-extrabold">

@@ -8,6 +8,14 @@ import { dicts } from '@/i18n/dicts'
 const PREVIEW_HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
 export const BASE_URL = IS_PREVIEW && PREVIEW_HOST ? `https://${PREVIEW_HOST}` : SITE_URL
 
+// Search words that describe Najdah's work (used by some search engines and link previews)
+const KEYWORDS = [
+  'Najdah', 'NORD', 'Najdah Organization for Relief and Development', 'NGO Kenya', 'humanitarian aid Kenya',
+  'Mandera', 'Northeastern Kenya', 'Horn of Africa', 'emergency relief', 'drought relief', 'clean water',
+  'education', 'orphan support', 'food security', 'livelihoods', 'peacebuilding', 'health and nutrition',
+  'Zakat', 'Sadaqah', 'Qurbani', 'donate Kenya',
+]
+
 const urlFor = (lang: Lang, path: string) => `${BASE_URL}${localize(lang, path)}`
 
 // Title, description and link-preview tags for one page, in the page's language.
@@ -21,6 +29,13 @@ export function metaFor(path: string, lang: Lang = DEFAULT_LANG): Metadata {
   return {
     title: { absolute: title },
     description: words.description,
+    applicationName: 'Najdah',
+    authors: [{ name: 'Najdah Organization for Relief and Development', url: SITE_URL }],
+    creator: 'Najdah Organization for Relief and Development',
+    publisher: 'Najdah Organization for Relief and Development',
+    category: 'Humanitarian aid and development',
+    keywords: KEYWORDS,
+    formatDetection: { telephone: false, email: false, address: false },
     robots: hidden ? { index: false, follow: false } : { index: true, follow: true },
     // Tells Google the same page exists in English, Turkish and Arabic
     alternates: hidden

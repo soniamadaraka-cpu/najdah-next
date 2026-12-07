@@ -79,4 +79,41 @@ export const organizationJsonLd = {
     addressCountry: 'KE',
   },
   ...(org.social.length ? { sameAs: org.social.map((s) => s.url) } : {}),
+  description: pages['/'].description,
+  slogan: 'Relief today. Development for tomorrow',
+  areaServed: [{ '@type': 'Country', name: 'Kenya' }, { '@type': 'Place', name: 'Horn of Africa' }],
+  knowsAbout: themes.map((t) => t.title),
 }
+
+// Tells Google the site's name (shown above results) and which language versions exist
+export const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Najdah',
+  alternateName: org.name,
+  url: SITE_URL,
+  inLanguage: ['en', 'tr', 'ar'],
+  publisher: { '@type': 'NGO', name: org.name, url: SITE_URL },
+}
+
+// "Home > Our work > Education" trail shown under the page in Google results
+export const breadcrumbJsonLd = (trail: { name: string; path: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: `${SITE_URL}${t.path}` })),
+})
+
+// A news story, so Google can show it as an article
+export const articleJsonLd = (p: { slug: string; title: string; excerpt: string; image: string }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: p.title.slice(0, 110),
+  description: p.excerpt,
+  image: [`${SITE_URL}${p.image}`],
+  mainEntityOfPage: `${SITE_URL}/news/${p.slug}`,
+  author: { '@type': 'Organization', name: org.name, url: SITE_URL },
+  publisher: { '@type': 'NGO', name: org.name, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+})
+
+// A <script> tag holding structured data for Google (only on the live site)
+export const jsonLdHtml = (data: object) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') })

@@ -84,7 +84,7 @@ export function NewsPost({ slug }: { slug: string }) {
   return (
     <article>
       <section className="relative overflow-hidden">
-        <img src={post.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={post.image} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-r from-black/75 via-black/55 to-black/35" />
         <div className="container-x relative py-10 text-white md:py-24">
           <Link href="/news" className="inline-flex items-center gap-2 text-sm underline underline-offset-4">
