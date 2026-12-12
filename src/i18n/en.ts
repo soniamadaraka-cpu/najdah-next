@@ -272,6 +272,7 @@ export const en = {
     loading: 'Loading',
     confirming: 'Confirming your payment',
     checking: 'Checking with Paystack…',
+    payAnotherWay: 'Did not pay? Go back and choose another way',
     paidTitle: 'Thank you, your payment was received',
     paidText: (type: string, amount: string) => `Your ${type} of ${amount} has been received. May it be accepted from you.`,
     another: 'Make another donation',

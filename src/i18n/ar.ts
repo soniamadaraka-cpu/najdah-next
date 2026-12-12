@@ -477,6 +477,7 @@ export const ar: Dict = {
     loading: 'جارٍ التحميل',
     confirming: 'جارٍ تأكيد دفعتك',
     checking: 'جارٍ التحقق مع Paystack…',
+    payAnotherWay: 'لم تدفع؟ ارجع واختر طريقة أخرى',
     paidTitle: 'شكرًا لك، تم استلام الدفعة',
     paidText: (type, amount) => `تم استلام ${type} بمبلغ ${amount}. تقبّل الله منك.`,
     another: 'تبرّع مرة أخرى',

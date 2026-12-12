@@ -90,6 +90,16 @@ export default function Donate() {
     return () => clearTimeout(pollRef.current)
   }, [])
 
+  // Coming back with the browser's Back button from Paystack restores this page exactly as it was
+  // left, still "sending". Put the form back so the donor can change method or try again.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setPhase((p) => (p === 'sending' ? 'form' : p))
+    }
+    window.addEventListener('pageshow', onShow)
+    return () => window.removeEventListener('pageshow', onShow)
+  }, [])
+
   const pickMethod = (m: Method) => {
     setMethod(m)
     const cur = m === 'mpesa' ? 'KES' : (options?.card && options.card.currency) || 'USD'
@@ -165,6 +175,9 @@ export default function Donate() {
         <span className="flex items-center justify-center gap-2 text-sm text-gray-500">
           <Loader2 size={16} className="animate-spin" /> {t.donate.checking}
         </span>
+        <button onClick={reset} className="mt-6 block w-full font-medium text-magenta underline">
+          {t.donate.payAnotherWay}
+        </button>
       </Result>
     )
   } else if (phase === 'paid') {

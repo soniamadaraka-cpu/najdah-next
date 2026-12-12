@@ -479,6 +479,7 @@ export const tr: Dict = {
     loading: 'Yükleniyor',
     confirming: 'Ödemeniz onaylanıyor',
     checking: 'Paystack ile kontrol ediliyor…',
+    payAnotherWay: 'Ödeme yapmadınız mı? Geri dönüp başka bir yol seçin',
     paidTitle: 'Teşekkürler, ödemeniz alındı',
     paidText: (type, amount) => `${amount} tutarındaki ${type} bağışınız alındı. Allah kabul etsin.`,
     another: 'Yeni bir bağış yap',
