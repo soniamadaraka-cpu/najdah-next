@@ -120,7 +120,7 @@ export const tr: Dict = {
     story: [
       'On yılı aşkın süredir Najdah Yardım ve Kalkınma Derneği (NORD), Kenya’nın Kuzey ve Kuzeydoğu bölgelerindeki toplulukların en zor anlarında yanlarında durdu ve kalıcı değişime giden yolda onlarla birlikte yürüdü. 2012 yılında bölgeden aynı düşünceyi paylaşan bir grup profesyonel tarafından kurulan NORD, basit ama acil bir inançtan doğdu: Tekrarlayan kuraklık, sel, klan çatışmaları ve tarihsel ötekileştirmeyle karşı karşıya kalan insanlar acil yardımdan fazlasını hak ediyor; onurlu bir yaşamı, dayanıklılığı ve gerçek bir geleceği hak ediyorlar.',
       'İnsani yardım ve kalkınma odaklı bir kuruluş olarak Najdah, kritik çalışmalarını tasarlarken ve geliştirirken toplum liderliğinde ve hak temelli bir yaklaşım benimser. Hizmet ettiğimiz insanların yalnızca yardım alan kişiler değil, kendi iyileşme ve başa çıkma yollarının etkin mimarları olduğuna inanırız.',
-      'Güvenilirliğimiz ortaklık üzerine kuruludur. NORD; ulusal ve il yönetimleriyle el ele, Amref Health Africa, Qatar Charity, Care Solidarity and Development Turkey, Hayrat İnsani Yardım, HAK İnsani Yardım Derneği, Eğitim Kültür Derneği ve Beka Derneği gibi saygın uluslararası ve ulusal kuruluşlarla birlikte çalışarak kadınları, çocukları, yetimleri ve yaşlıları yoksulluktan çıkış ve daha iyi bir gelecek yolculuklarında destekler.',
+      'Güvenilirliğimiz ortaklık üzerine kuruludur. NORD; ulusal ve il yönetimleriyle el ele, Amref Health Africa, Qatar Charity, Care Solidarity and Development Turkey, Hayrat İnsani Yardım, HAK İnsani Yardım Derneği ve Beka Derneği gibi saygın uluslararası ve ulusal kuruluşlarla birlikte çalışarak kadınları, çocukları, yetimleri ve yaşlıları yoksulluktan çıkış ve daha iyi bir gelecek yolculuklarında destekler.',
     ],
     vision: 'Vizyonumuz',
     mission: 'Misyonumuz',
@@ -391,7 +391,7 @@ export const tr: Dict = {
     heroTitle1: 'Ortaklık üzerine',
     heroTitle2: 'kurulu güven',
     heroText:
-      'NORD; ulusal ve il yönetimleriyle el ele, Amref Health Africa, Qatar Charity, Care Solidarity and Development Turkey, Hayrat İnsani Yardım, HAK İnsani Yardım Derneği, Eğitim Kültür Derneği ve Beka Derneği gibi saygın uluslararası ve ulusal kuruluşlarla birlikte çalışarak kadınları, çocukları, yetimleri ve yaşlıları yoksulluktan çıkış ve daha iyi bir gelecek yolculuklarında destekler.',
+      'NORD; ulusal ve il yönetimleriyle el ele, Amref Health Africa, Qatar Charity, Care Solidarity and Development Turkey, Hayrat İnsani Yardım, HAK İnsani Yardım Derneği ve Beka Derneği gibi saygın uluslararası ve ulusal kuruluşlarla birlikte çalışarak kadınları, çocukları, yetimleri ve yaşlıları yoksulluktan çıkış ve daha iyi bir gelecek yolculuklarında destekler.',
     title: 'Ortaklarımız',
     international: 'Uluslararası ortak',
     ctaTitle: 'Hayır İşleri ve Toplum Kalkınmasında bizimle ortak olun',
